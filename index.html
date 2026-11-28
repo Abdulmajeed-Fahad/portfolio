@@ -108,6 +108,9 @@
     html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand{font-family:var(--arabic);font-weight:600;letter-spacing:0}
     html[dir=rtl] .eyebrow{letter-spacing:0}
 
+    .skip{position:absolute;top:-80px;inset-inline-start:12px;z-index:300;background:var(--btn);color:var(--on-accent);padding:10px 16px;border-radius:10px;font-weight:600}
+    .skip:focus{top:12px;text-decoration:none;color:var(--on-accent)}
+    main:focus{outline:none}
     .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
     .nav .wrap{max-width:1160px;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-top:14px;padding-bottom:14px;flex-wrap:nowrap}
     .nav nav{min-width:0}
@@ -237,8 +240,9 @@
     .talk-title{padding:12px 14px 14px;font-family:var(--serif);font-weight:600;font-size:1rem;line-height:1.4}
     html.lang-ar .talk-title{font-family:var(--arabic)}
     @media (prefers-reduced-motion: reduce){
-      .marquee{overflow-x:auto}
-      .marquee-track{animation:none}
+      .marquee{-webkit-mask-image:none;mask-image:none;direction:inherit;max-width:1000px;margin-inline:auto;padding:0 24px}
+      .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+      .talk-photo img{transition:none}
     }
     .cert{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding:20px 0;border-bottom:1px solid var(--line)}
     .cert:last-of-type{border-bottom:none}
@@ -294,6 +298,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="ar">انتقل إلى المحتوى</span></a>
+
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#home"><span class="en">Abdulmajeed Alshammari</span><span class="ar">عبدالمجيد الشمري</span></a>
@@ -318,7 +324,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
   <section id="home" class="hero">
     <div class="wrap hero-grid">
@@ -647,43 +653,43 @@
 
       <!-- صور الشهادات: احفظ الصورة في assets/certs/<data-cert>.jpg ثم أضف اسمها إلى CERT_IMAGES في السكربت أسفل الصفحة -->
       <div class="cert reveal">
-        <div class="cert-thumb noimg" data-cert="makeen-hackathon" data-alt="Sustainability in Education Hackathon first place certificate"></div>
+        <div class="cert-thumb noimg" aria-hidden="true" data-cert="makeen-hackathon" data-alt="Sustainability in Education Hackathon first place certificate"></div>
         <div class="cert-body"><h3><span class="en">🏆 1st Place · Sustainability in Education Hackathon</span><span class="ar">🏆 المركز الأول · هاكاثون الاستدامة في التعليم</span></h3><p class="org"><span class="en">King Khalid University · Makeen AI</span><span class="ar">جامعة الملك خالد · مَكين AI</span></p></div>
         <div class="chips"><span class="chip">NLP</span><span class="chip">RAG</span><span class="chip">EdTech</span></div>
       </div>
 
       <div class="cert reveal">
-        <div class="cert-thumb noimg" data-cert="tuwaiq-engineering-design" data-alt="Tuwaiq Academy Engineering Solutions Design and Manufacturing certificate"></div>
+        <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-engineering-design" data-alt="Tuwaiq Academy Engineering Solutions Design and Manufacturing certificate"></div>
         <div class="cert-body"><h3><span class="en">Engineering Solutions Design &amp; Manufacturing</span><span class="ar">تصميم وتصنيع الحلول الهندسية</span></h3><p class="org"><span class="en">Tuwaiq Academy · Oct 2026</span><span class="ar">أكاديمية طويق · أكتوبر 2026</span></p></div>
         <div class="chips"><span class="chip">Product Design</span><span class="chip">Manufacturing</span></div>
       </div>
 
       <div class="cert reveal">
-        <div class="cert-thumb noimg" data-cert="data-science-ai" data-alt="Data Science and AI certificate"></div>
+        <div class="cert-thumb noimg" aria-hidden="true" data-cert="data-science-ai" data-alt="Data Science and AI certificate"></div>
         <div class="cert-body"><h3><span class="en">Data Science &amp; AI Program</span><span class="ar">برنامج علم البيانات والذكاء الاصطناعي</span></h3><p class="org"><span class="en">Saudi Digital Academy (MCIT) · Nov 2024</span><span class="ar">الأكاديمية السعودية الرقمية (وزارة الاتصالات) · نوفمبر 2024</span></p></div>
         <div class="chips"><span class="chip">Python</span><span class="chip">AI</span><span class="chip">Machine Learning</span><span class="chip">EDA</span></div>
       </div>
 
       <div class="cert reveal">
-        <div class="cert-thumb noimg" data-cert="cisco-iot" data-alt="Cisco Introduction to IoT certificate"></div>
+        <div class="cert-thumb noimg" aria-hidden="true" data-cert="cisco-iot" data-alt="Cisco Introduction to IoT certificate"></div>
         <div class="cert-body"><h3><span class="en">Introduction to Internet of Things</span><span class="ar">مقدمة في إنترنت الأشياء</span></h3><p class="org"><span class="en">Cisco Networking Academy · Jun 2025</span><span class="ar">أكاديمية Cisco للشبكات · يونيو 2025</span></p></div>
         <div class="chips"><span class="chip">IoT</span><span class="chip">AI</span><span class="chip">Digital Transformation</span></div>
       </div>
 
       <div class="cert reveal">
-        <div class="cert-thumb noimg" data-cert="tuwaiq-mechatronics" data-alt="Tuwaiq Academy Mechatronics Bootcamp certificate"></div>
+        <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-mechatronics" data-alt="Tuwaiq Academy Mechatronics Bootcamp certificate"></div>
         <div class="cert-body"><h3><span class="en">Fundamentals of Mechatronics Bootcamp</span><span class="ar">معسكر أساسيات الميكاترونكس</span></h3><p class="org"><span class="en">Tuwaiq Academy · Jul 2025</span><span class="ar">أكاديمية طويق · يوليو 2025</span></p></div>
         <div class="chips"><span class="chip">Microcontrollers</span><span class="chip">Electronics</span><span class="chip">3D Modeling</span><span class="chip">Soldering</span></div>
       </div>
 
       <div class="cert reveal">
-        <div class="cert-thumb noimg" data-cert="tuwaiq-esp32" data-alt="Tuwaiq Academy ESP32 certificate"></div>
+        <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-esp32" data-alt="Tuwaiq Academy ESP32 certificate"></div>
         <div class="cert-body"><h3><span class="en">Fundamentals of Microcontroller &amp; ESP32</span><span class="ar">أساسيات المتحكمات الدقيقة وESP32</span></h3><p class="org"><span class="en">Tuwaiq Academy · Jul 2025</span><span class="ar">أكاديمية طويق · يوليو 2025</span></p></div>
         <div class="chips"><span class="chip">Embedded Programming</span><span class="chip">IoT</span></div>
       </div>
 
       <div class="cert reveal">
-        <div class="cert-thumb noimg" data-cert="safcsp-drones" data-alt="SAFCSP Fundamentals of Drones certificate"></div>
+        <div class="cert-thumb noimg" aria-hidden="true" data-cert="safcsp-drones" data-alt="SAFCSP Fundamentals of Drones certificate"></div>
         <div class="cert-body"><h3><span class="en">Fundamentals of Drones Program</span><span class="ar">برنامج أساسيات الدرونز</span></h3><p class="org"><span class="en">SAFCSP · May 2025</span><span class="ar">الاتحاد السعودي للأمن السيبراني والبرمجة والدرونز · مايو 2025</span></p></div>
         <div class="chips"><span class="chip">UAS / UAV</span><span class="chip">Sensors</span><span class="chip">Communication</span></div>
       </div>
@@ -792,18 +798,33 @@
 
   // عارض الصور: ضغطة تفتح الصورة، وضغطة ثانية تكبّرها بحجمها الكامل
   var lb = document.getElementById('lightbox'), lbImg = document.createElement('img'), lbCap = document.getElementById('lbCap'), lbLast = null;
+  var lbClose = document.getElementById('lbClose'), lbBehind = document.querySelectorAll('body > .skip, body > header, body > main, body > footer');
+  function setInert(on){ lbBehind.forEach(function(el){ if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); }
   function openLb(src, cap){
     lbLast = document.activeElement;
     lbImg.src = src; lbImg.alt = cap || ''; lbCap.textContent = cap || '';
     lb.classList.remove('zoomed'); lb.classList.add('open'); lb.scrollTop = 0; lb.scrollLeft = 0;
     document.body.style.overflow = 'hidden';
-    document.getElementById('lbClose').focus();
+    setInert(true);
+    lbClose.focus();
   }
   function closeLb(){
     lb.classList.remove('open','zoomed'); lbImg.removeAttribute('src');
     document.body.style.overflow = '';
-    if (lbLast && lbLast.focus) lbLast.focus();
+    setInert(false);
+    if (lbLast && lbLast.focus) lbLast.focus({ preventScroll: true });
   }
+  // يبقى التنقل بـ Tab داخل العارض ما دام مفتوحًا
+  lbImg.tabIndex = 0; lbImg.setAttribute('role', 'button');
+  lb.addEventListener('keydown', function(e){
+    if (e.key === 'Tab') {
+      var stops = [lbClose, lbImg], i = stops.indexOf(document.activeElement);
+      e.preventDefault();
+      stops[(i + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus();
+    } else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === lbImg) {
+      e.preventDefault(); lb.classList.toggle('zoomed');
+    }
+  });
   lbImg.id = 'lbImg'; lbImg.alt = ''; document.getElementById('lbStage').appendChild(lbImg);
   lbImg.addEventListener('click', function(e){ e.stopPropagation(); lb.classList.toggle('zoomed'); });
   lb.addEventListener('click', closeLb);
@@ -858,11 +879,16 @@
       c.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
       return c;
     }
-    var set = TALKS.slice();
-    while (set.length < 8) set = set.concat(TALKS);
-    set.forEach(function(t, i){ track.appendChild(card(t, i >= TALKS.length)); });
-    set.forEach(function(t){ track.appendChild(card(t, true)); });
-    track.style.setProperty('--marquee-time', (set.length * 6) + 's');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // بدون حركة: البطاقات الحقيقية فقط، بلا النسخ المكررة الخاصة بالشريط المتحرك
+      TALKS.forEach(function(t){ track.appendChild(card(t, false)); });
+    } else {
+      var set = TALKS.slice();
+      while (set.length < 8) set = set.concat(TALKS);
+      set.forEach(function(t, i){ track.appendChild(card(t, i >= TALKS.length)); });
+      set.forEach(function(t){ track.appendChild(card(t, true)); });
+      track.style.setProperty('--marquee-time', (set.length * 6) + 's');
+    }
     document.addEventListener('click', function(){
       track.querySelectorAll('.talk.open').forEach(function(o){ o.classList.remove('open'); });
       mq.classList.remove('paused');
