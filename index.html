@@ -1,15 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abdulmajeed Alshammari · Data Engineering & AI</title>
+  <title>Abdulmajeed Alshammari · Data Engineering &amp; AI</title>
   <meta name="description" content="Abdulmajeed Alshammari: Computer Engineer in Riyadh focused on data engineering and AI, with a strong foundation in embedded systems and IoT.">
   <meta name="author" content="Abdulmajeed Alshammari">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Abdulmajeed Alshammari · Portfolio">
   <meta property="og:description" content="Data Engineering and AI, built on a strong foundation in Embedded Systems and IoT. Riyadh, Saudi Arabia.">
+  <meta property="og:url" content="https://abdulmajeed-fahad.github.io/portfolio/">
+  <meta property="og:image" content="https://abdulmajeed-fahad.github.io/portfolio/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Abdulmajeed Alshammari, Data Engineering and AI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abdulmajeed Alshammari · Portfolio">
+  <meta name="twitter:description" content="Data Engineering and AI, built on a strong foundation in Embedded Systems and IoT. Riyadh, Saudi Arabia.">
+  <meta name="twitter:image" content="https://abdulmajeed-fahad.github.io/portfolio/assets/og-image.jpg">
+  <link rel="canonical" href="https://abdulmajeed-fahad.github.io/portfolio/">
   <meta name="theme-color" content="#FFFFFF">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abdulmajeed Alshammari",
+    "alternateName": "عبدالمجيد فهد الشمري",
+    "jobTitle": "Computer Engineer, Data Engineering & AI",
+    "url": "https://abdulmajeed-fahad.github.io/portfolio/",
+    "image": "https://abdulmajeed-fahad.github.io/portfolio/assets/og-image.jpg",
+    "address": { "@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Hail" },
+    "sameAs": [
+      "https://www.linkedin.com/in/abdulmajeed-al-shammari-2625a3287",
+      "https://github.com/Abdulmajeed-Fahad",
+      "https://x.com/rpplu2"
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23171717'/><text x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23D4AF37' text-anchor='middle'>A</text></svg>">
 
   <link rel="preload" as="image" href="assets/profile-640.webp" type="image/webp" fetchpriority="high">
@@ -675,7 +705,7 @@
         <a class="btn btn-ghost" href="https://x.com/rpplu2" target="_blank" rel="noopener">X</a>
         <a class="btn btn-ghost" href="https://linktr.ee/abdulmajeed.alshammari" target="_blank" rel="noopener">Linktree</a>
       </div>
-      <p class="contact-meta reveal"><a href="mailto:majeed142425@gmail.com">majeed142425@gmail.com</a> · <a href="tel:+966532665388" dir="ltr">+966 53 266 5388</a> · <span class="en">Riyadh, Saudi Arabia</span><span class="ar">الرياض، السعودية</span></p>
+      <p class="contact-meta reveal"><a href="mailto:majeed142425@gmail.com">majeed142425@gmail.com</a> · <a href="tel:+966532665388" dir="ltr">+966&nbsp;53&nbsp;266&nbsp;5388</a> · <span class="en">Riyadh, Saudi Arabia</span><span class="ar">الرياض، السعودية</span></p>
     </div>
   </section>
 
@@ -690,7 +720,7 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
   <div class="lb-cap" id="lbCap"></div>
-  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <div class="lb-stage" id="lbStage"></div>
 </div>
 
 <script>
@@ -761,7 +791,7 @@
   function bestFull(u){ return WEBP ? u.replace(/-full\.jpg(\?|$)/, '-full.webp$1') : u; }
 
   // عارض الصور: ضغطة تفتح الصورة، وضغطة ثانية تكبّرها بحجمها الكامل
-  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbLast = null;
+  var lb = document.getElementById('lightbox'), lbImg = document.createElement('img'), lbCap = document.getElementById('lbCap'), lbLast = null;
   function openLb(src, cap){
     lbLast = document.activeElement;
     lbImg.src = src; lbImg.alt = cap || ''; lbCap.textContent = cap || '';
@@ -774,6 +804,7 @@
     document.body.style.overflow = '';
     if (lbLast && lbLast.focus) lbLast.focus();
   }
+  lbImg.id = 'lbImg'; lbImg.alt = ''; document.getElementById('lbStage').appendChild(lbImg);
   lbImg.addEventListener('click', function(e){ e.stopPropagation(); lb.classList.toggle('zoomed'); });
   lb.addEventListener('click', closeLb);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
