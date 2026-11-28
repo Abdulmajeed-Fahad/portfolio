@@ -293,9 +293,9 @@
       html{scroll-padding-top:110px}
     }
     @media (max-width:380px){
-      .nav .wrap{padding-left:16px;padding-right:16px}
+      .nav .wrap{padding-left:14px;padding-right:14px;column-gap:8px}
       .brand{font-size:.88rem}
-      .lang-btn{padding:5px 12px}
+      .lang-btn{padding:5px 10px}
       .theme-btn{width:34px;height:34px}
       .cert .chips{justify-content:flex-start;width:100%}
     }
@@ -884,6 +884,7 @@
       c.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
       return c;
     }
+    function build(){
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       // بدون حركة: البطاقات الحقيقية فقط، بلا النسخ المكررة الخاصة بالشريط المتحرك
       TALKS.forEach(function(t){ track.appendChild(card(t, false)); });
@@ -894,6 +895,10 @@
       set.forEach(function(t){ track.appendChild(card(t, true)); });
       track.style.setProperty('--marquee-time', (set.length * 6) + 's');
     }
+    }
+    // تُبنى البطاقات بعد اكتمال التحميل حتى لا تؤخر أول عرض للصفحة
+    if (document.readyState === 'complete') build();
+    else window.addEventListener('load', function(){ (window.requestIdleCallback || setTimeout)(build, { timeout: 1200 }); });
     document.addEventListener('click', function(){
       track.querySelectorAll('.talk.open').forEach(function(o){ o.classList.remove('open'); });
       mq.classList.remove('paused');
