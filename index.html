@@ -182,6 +182,7 @@
     .talk-badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--btn);color:var(--on-accent)}
     html:not([data-theme=dark]) .talk-badge{color:#fff}
     .talk-badge.visit{background:var(--gold);color:#121212}
+.talk-badge.judge{background:rgba(18,18,18,.78);color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
     .talk-info{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:14px;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.86));color:#fff;font-size:.86rem;line-height:1.55;opacity:0;transition:opacity .3s ease}
     .talk-info .when{color:#E6C76A;font-size:.78rem}
     .talk:hover .talk-info,.talk:focus-visible .talk-info,.talk.open .talk-info{opacity:1}
@@ -589,7 +590,7 @@
     <div class="wrap">
       <p class="eyebrow reveal"><span class="en">Courses &amp; visits</span><span class="ar">دورات وزيارات</span></p>
       <h2 class="reveal"><span class="en">Sessions &amp; official visits</span><span class="ar">دورات وزيارات رسمية</span></h2>
-      <p class="lead reveal"><span class="en">Courses I delivered and official visits I presented at or took part in. Hover or tap a card for the details, and click it to see the photos.</span><span class="ar">دورات قدّمتها، وزيارات رسمية قدّمت فيها أو شاركت بها. مرّر أو المس البطاقة لعرض التفاصيل، واضغط عليها لعرض الصور.</span></p>
+      <p class="lead reveal"><span class="en">Courses I delivered, competitions I judged, and official visits I presented at or took part in. Hover or tap a card for the details, and click it to see the photos.</span><span class="ar">دورات قدّمتها، ومسابقات شاركت في تحكيمها، وزيارات رسمية قدّمت فيها أو شاركت بها. مرّر أو المس البطاقة لعرض التفاصيل، واضغط عليها لعرض الصور.</span></p>
     </div>
     <div class="marquee reveal" id="talksMarquee"><div class="marquee-track" id="talksTrack"></div></div>
   </section>
@@ -681,13 +682,17 @@
   document.documentElement.classList.add('js');
 
   // الدورات والزيارات: أضف عنصرًا لكل دورة أو زيارة. القسم يبقى مخفيًا ما دامت القائمة فارغة.
-  // type: 'course' دورة | 'visit' زيارة
+  // type: 'course' دورة | 'visit' زيارة | 'judge' تحكيم
   var TALKS = [
     // الأحدث أولًا. img صورة البطاقة، full الصورة المجمّعة اللي تنفتح عند الضغط
     { type:'visit', img:'assets/talks/visit-03.jpg',
       title:{en:"Hail Region Emir receives University of Hail staff and students", ar:'استقبال أمير منطقة حائل لمنسوبي وطلبة جامعة حائل'},
       when:{en:'University of Hail · Sep 2025', ar:'جامعة حائل · سبتمبر 2025'},
       desc:{en:'I was selected to take part in the meeting, which showcased the work of the College of Computer Science and Engineering and launched an AR initiative.', ar:'اختِرت للمشاركة في اللقاء الذي استُعرضت فيه جهود كلية علوم وهندسة الحاسب وأُطلقت فيه مبادرة بتقنيات الواقع المعزز.'} },
+    { type:'judge', img:'assets/talks/judge-01.jpg', full:'assets/talks/judge-01-full.jpg',
+      title:{en:'Judge, Digital Entrepreneurship Challenges | Hail Region', ar:'محكّم في تحديات ريادة الأعمال الرقمية | منطقة حائل'},
+      when:{en:'Hail Chamber of Commerce · Dec 2024', ar:'غرفة حائل · ديسمبر 2024'},
+      desc:{en:'I sat on the judging panel evaluating startups in the challenges run by the Center of Digital Entrepreneurship (CODE) with Hail Chamber and NTDP. The top three projects each won SAR 150,000.', ar:'كنت أحد أعضاء لجنة التحكيم لتقييم المشاريع الناشئة في التحديات التي نظّمها مركز ريادة الأعمال الرقمية (كود) مع غرفة حائل والبرنامج الوطني لتنمية تقنية المعلومات، وفاز أفضل ثلاثة مشاريع بـ150 ألف ريال لكل مشروع.'} },
     { type:'course', img:'assets/talks/course-02.jpg', full:'assets/talks/course-02-full.jpg',
       title:{en:'Introduction to the Internet of Things (IoT)', ar:'مقدمة في إنترنت الأشياء (IoT)'},
       when:{en:'College Fab Lab · Oct 2024', ar:'فاب لاب الكلية · أكتوبر 2024'},
@@ -775,8 +780,8 @@
       var c = document.createElement('div'); c.className = 'talk';
       if (clone) c.setAttribute('aria-hidden','true'); else { c.tabIndex = 0; c.setAttribute('role','button'); }
       var ph = document.createElement('div'); ph.className = 'talk-photo';
-      var b = document.createElement('span'); b.className = 'talk-badge ' + (t.type === 'visit' ? 'visit' : 'course');
-      both(b, t.type === 'visit' ? {en:'Visit', ar:'زيارة'} : {en:'Course', ar:'دورة'});
+      var b = document.createElement('span'); b.className = 'talk-badge ' + (t.type === 'visit' ? 'visit' : t.type === 'judge' ? 'judge' : 'course');
+      both(b, t.type === 'visit' ? {en:'Visit', ar:'زيارة'} : t.type === 'judge' ? {en:'Judging', ar:'تحكيم'} : {en:'Course', ar:'دورة'});
       ph.appendChild(b);
       var im = null; if (t.img) { im = document.createElement('img'); im.src = t.img; im.loading = 'lazy'; im.alt = clone ? '' : ((t.title && t.title.en) || ''); im.onerror = function(){ if (!im.dataset.fb) { im.dataset.fb = 1; im.src = 'assets/talks/placeholder-' + (t.type === 'visit' ? 'visit' : 'course') + '.svg'; } else { im.remove(); im = null; } }; ph.appendChild(im); }
       var info = document.createElement('div'); info.className = 'talk-info';
