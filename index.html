@@ -40,7 +40,7 @@
     ]
   }
   </script>
-  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23171717'/><text x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23D4AF37' text-anchor='middle'>A</text></svg>">
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231C1C1A'/><path d='M14 64V44l12-12h24' stroke='%23D4AF37' stroke-width='6' fill='none'/><circle cx='44' cy='32' r='12' fill='%23D4AF37'/><circle cx='44' cy='32' r='4.5' fill='%231C1C1A'/></svg>">
 
   <link rel="preload" as="image" href="assets/profile-640.webp" type="image/webp" fetchpriority="high">
 
@@ -52,165 +52,196 @@
       if (l !== 'ar' && l !== 'en') l = /^ar\b/i.test(navigator.language || '') ? 'ar' : 'en';
       if (t !== 'dark' && t !== 'light') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
       d.classList.add('js');
-      // يحمّل مسبقًا خط العناوين للغة الحالية فقط
+      // يحمّل مسبقًا خطوط اللغة الحالية فقط
       var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'font'; pl.type = 'font/woff2'; pl.crossOrigin = 'anonymous';
-      pl.href = l === 'ar' ? 'assets/fonts/ibm-plex-sans-arabic-arabic-600.woff2' : 'assets/fonts/source-serif-4-latin-600.woff2';
+      pl.href = l === 'ar' ? 'assets/fonts/ibm-plex-sans-arabic-arabic-400.woff2' : 'assets/fonts/ibm-plex-sans-latin-400.woff2';
       document.head.appendChild(pl);
+      var p2 = pl.cloneNode(); p2.href = pl.href.replace('-400.', '-600.'); document.head.appendChild(p2);
       if (t === 'dark') { d.setAttribute('data-theme', 'dark'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', '#0E0E0E'); }
       if (l === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; d.classList.add('lang-ar'); document.title = 'عبدالمجيد الشمري · هندسة البيانات والذكاء الاصطناعي'; }
     })();
   </script>
   <style>
     /* Self-hosted fonts (SIL OFL, see assets/fonts/OFL.txt) */
-    @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/source-serif-4-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
     @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
     @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
     @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
     @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
     :root{
-      /* Light (default): white, charcoal, gold */
-      --bg:#FFFFFF; --surface:#FAF9F6; --ink:#171717; --muted:#66625A;
-      --line:#E9E6DF; --accent:#8A6814; --accent-strong:#6B500C; --accent-ink:#7E5E10; --on-accent:#FFFFFF;
-      --btn:#171717; --btn-strong:#000000;
-      --accent-soft:rgba(184,145,43,.10); --gold:#B8912B; --gold-soft:rgba(201,162,39,.14);
-      --nav-bg:rgba(255,255,255,.9); --shadow:rgba(23,23,23,.12);
-      --glow:radial-gradient(55% 50% at 88% 15%, rgba(201,162,39,.16), transparent 70%), radial-gradient(45% 45% at 8% 92%, rgba(201,162,39,.06), transparent 70%);
+      /* Light: white, charcoal, gold */
+      --bg:#FFFFFF; --surface:#F6F6F4; --ink:#1C1C1A; --muted:#5F5C55; --line:#E6E3DC;
+      --accent:#7E5E10; --accent-strong:#5E4509; --accent-ink:#7E5E10; --on-accent:#FFFFFF;
+      --btn:#1C1C1A; --btn-strong:#000000;
+      --gold:#B8912B; --gold-soft:rgba(184,145,43,.12); --accent-soft:rgba(184,145,43,.09);
+      --trace:#B8912B; --trace-2:#C9C4B8; --pad-hole:#FFFFFF;
+      --nav-bg:rgba(255,255,255,.92);
       color-scheme:light;
-      --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
-      --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --sans:"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --arabic:"IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
     }
     html[data-theme=dark]{
-      --bg:#0E0E0E; --surface:#171717; --ink:#F2EEE6; --muted:#A39E93;
-      --line:#2A2925; --accent:#D4AF37; --accent-strong:#E6C76A; --accent-ink:#D4AF37; --on-accent:#121212;
+      --bg:#161615; --surface:#1E1E1C; --ink:#EEEAE2; --muted:#A39E93; --line:#2C2B28;
+      --accent:#D4AF37; --accent-strong:#E6C76A; --accent-ink:#D4AF37; --on-accent:#161615;
       --btn:#D4AF37; --btn-strong:#E6C76A;
-      --accent-soft:rgba(212,175,55,.12); --gold:#D4AF37; --gold-soft:rgba(212,175,55,.14);
-      --nav-bg:rgba(14,14,14,.88); --shadow:rgba(0,0,0,.55);
-      --glow:radial-gradient(60% 55% at 85% 20%, rgba(212,175,55,.13), transparent 70%);
+      --gold:#D4AF37; --gold-soft:rgba(212,175,55,.14); --accent-soft:rgba(212,175,55,.10);
+      --trace:#D4AF37; --trace-2:#4A4842; --pad-hole:#161615;
+      --nav-bg:rgba(22,22,21,.9);
       color-scheme:dark;
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;scroll-padding-top:92px}
-    body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
-    .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
     a{color:var(--accent);text-decoration:none}
     a:hover{color:var(--accent-strong);text-decoration:underline}
     main p a:not(.btn),main li a:not(.btn),main dd a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
     :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-    h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.3;letter-spacing:-.01em}
-    section{padding:84px 0;border-top:1px solid var(--line)}
-    .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-    h2::after{content:"";display:block;width:48px;height:3px;border-radius:3px;background:var(--gold);margin-top:14px}
-    h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:26px}
-    .subhead{font-size:1.25rem;margin:52px 0 26px}
-    .lead{color:var(--muted);max-width:62ch;margin-bottom:34px}
+    h1,h2,h3,h4{font-weight:600;line-height:1.25;letter-spacing:-.015em}
+    section{padding:88px 0;border-top:1px solid var(--line)}
+    h2{font-size:clamp(1.65rem,2.8vw,2.05rem);margin-bottom:28px;letter-spacing:-.02em}
+    .subhead{font-size:1.2rem;margin:56px 0 24px}
+    .lead{color:var(--muted);max-width:62ch;margin-bottom:40px}
     img{max-width:100%}
 
     html.lang-ar .en{display:none !important}
     html:not(.lang-ar) .ar{display:none !important}
     html[dir=rtl] body{font-family:var(--arabic)}
-    html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand{font-family:var(--arabic);font-weight:600;letter-spacing:0}
-    html[dir=rtl] .eyebrow{letter-spacing:0}
+    html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] h4{letter-spacing:0}
 
-    .skip{position:absolute;top:-80px;inset-inline-start:12px;z-index:300;background:var(--btn);color:var(--on-accent);padding:10px 16px;border-radius:10px;font-weight:600}
+    .skip{position:absolute;top:-80px;inset-inline-start:12px;z-index:300;background:var(--btn);color:var(--on-accent);padding:10px 16px;border-radius:8px;font-weight:600}
     .skip:focus{top:12px;text-decoration:none;color:var(--on-accent)}
     main:focus{outline:none}
     .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
     .nav .wrap{max-width:1160px;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-top:14px;padding-bottom:14px;flex-wrap:nowrap}
     .nav nav{min-width:0}
-    .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);white-space:nowrap}
+    .brand{font-weight:600;font-size:1rem;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
     .brand:hover{text-decoration:none;color:var(--accent)}
-    .nav ul{display:flex;flex-wrap:nowrap;gap:4px 16px;list-style:none;font-size:.9rem;white-space:nowrap}
+    .nav ul{display:flex;flex-wrap:nowrap;gap:4px 18px;list-style:none;font-size:.9rem;white-space:nowrap}
     .nav ul a{color:var(--muted);padding:4px 2px}
     .nav ul a:hover{color:var(--ink);text-decoration:none}
-    .nav ul a.active{color:var(--accent);font-weight:600;box-shadow:inset 0 -2px 0 var(--gold)}
-    .lang-btn{border:1px solid var(--btn);background:var(--surface);border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:600;color:var(--btn);cursor:pointer;font-family:var(--arabic)}
+    .nav ul a.active{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--gold)}
+    .lang-btn{border:1px solid var(--btn);background:transparent;border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:600;color:var(--btn);cursor:pointer;font-family:var(--arabic)}
     html:not(.lang-ar) .lang-btn{font-family:var(--sans)} /* system Arabic font for the one-word label, so English visitors skip the Arabic webfont */
     .lang-btn:hover{background:var(--btn);color:var(--on-accent)}
     .nav-actions{display:flex;align-items:center;gap:8px}
-    .theme-btn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;color:var(--ink);cursor:pointer}
-    .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .theme-btn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;border-radius:999px;color:var(--ink);cursor:pointer}
+    .theme-btn:hover{border-color:var(--ink)}
     .theme-btn svg{width:18px;height:18px}
     .theme-btn .moon{display:none}
     html[data-theme=dark] .theme-btn .moon{display:block}
     html[data-theme=dark] .theme-btn .sun{display:none}
 
-    .hero{border-top:none;padding:96px 0 90px;background:var(--glow)}
-    .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:center}
-    .hero .kicker{font-size:.9rem;color:var(--muted);margin-bottom:14px}
-    .hero h1{font-size:clamp(2.2rem,5.5vw,3.4rem);margin-bottom:14px}
-    .hero h1 span{background:linear-gradient(90deg,var(--ink) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-    html[dir=rtl] .hero h1 span{background-image:linear-gradient(270deg,var(--ink) 45%,var(--gold))}
-    .hero .role{font-size:clamp(1.05rem,2.2vw,1.28rem);color:var(--accent);font-weight:600;margin-bottom:20px}
-    .hero p.intro{max-width:60ch;margin-bottom:32px}
+    /* Hero: one quiet load moment */
+    .hero{border-top:none;padding:104px 0 96px}
+    .hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:center}
+    .hero .kicker{font-size:.95rem;color:var(--muted);margin-bottom:16px}
+    .hero h1{font-size:clamp(2.3rem,5.2vw,3.4rem);letter-spacing:-.03em;line-height:1.08;margin-bottom:18px}
+    html[dir=rtl] .hero h1{line-height:1.3}
+    .hero .role{font-size:clamp(1.08rem,2.1vw,1.3rem);color:var(--accent-ink);font-weight:600;line-height:1.45;margin-bottom:22px;max-width:34ch}
+    html[dir=rtl] .hero .role{max-width:40ch}
+    .hero p.intro{max-width:60ch;margin-bottom:34px}
     .hero-photo{margin:0}
-    .hero-photo img{width:100%;max-width:320px;height:400px;aspect-ratio:4/5;object-fit:cover;object-position:center 78%;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 44px var(--shadow);display:block;margin-inline-start:auto}
-    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
-    .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;border:1.5px solid var(--btn);transition:background .15s,color .15s;cursor:pointer;font-family:inherit}
+    .hero-photo img{width:100%;max-width:320px;height:400px;aspect-ratio:4/5;object-fit:cover;object-position:center 78%;border-radius:6px;border:1px solid var(--line);display:block;margin-inline-start:auto}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+    .btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;font-size:.95rem;border:1.5px solid var(--btn);transition:background .15s,color .15s;cursor:pointer;font-family:inherit}
     .btn:hover{text-decoration:none}
     .btn-primary{background:var(--btn);color:var(--on-accent)}
     .btn-primary:hover{background:var(--btn-strong);border-color:var(--btn-strong);color:var(--on-accent)}
     .btn-ghost{color:var(--btn);background:transparent}
     .btn-ghost:hover{background:var(--btn);color:var(--on-accent)}
-    .status{font-size:.9rem;color:var(--muted);border-inline-start:3px solid var(--gold);padding-inline-start:14px}
+    .status{font-size:.92rem;color:var(--muted);display:flex;gap:12px;align-items:baseline;max-width:62ch}
+    .status::before{content:"";flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--pad-hole);border:4px solid var(--gold);transform:translateY(1px)}
+    @media (prefers-reduced-motion: no-preference){
+      .hero-grid > *{animation:heroIn .7s cubic-bezier(.2,.7,.2,1) both}
+      .hero-grid > .hero-photo{animation-delay:.08s}
+      @keyframes heroIn{from{opacity:0;transform:translateY(10px)}}
+    }
 
-    .about-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:44px;align-items:start}
+    .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start}
+    .about-grid p{max-width:66ch}
     .about-grid p+p{margin-top:16px}
-    .facts{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
-    .facts h3{font-size:1rem;margin-bottom:14px}
-    .facts dl div{padding:9px 0;border-bottom:1px solid var(--line)}
+    .facts{border-top:2px solid var(--ink);padding-top:14px}
+    .facts h3{font-size:1rem;margin-bottom:6px}
+    .facts dl div{padding:10px 0;border-bottom:1px solid var(--line)}
     .facts dl div:last-child{border-bottom:none}
-    .facts dt{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-    html[dir=rtl] .facts dt{letter-spacing:0}
+    .facts dt{font-size:.82rem;color:var(--muted)}
     .facts dd{font-size:.95rem}
 
-    .job{position:relative;padding:0 0 38px 0;padding-inline-start:30px;border-inline-start:2px solid var(--line)}
-    .job:last-of-type{padding-bottom:6px}
-    .job::before{content:"";position:absolute;inset-inline-start:-7.5px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 3px var(--gold-soft)}
+    /* Experience: the gold PCB trace (the one bold element) */
+    .board{position:relative;padding-inline-start:76px}
+    .board .trace{position:absolute;top:0;inset-inline-start:0;width:64px;height:100%;overflow:visible;pointer-events:none}
+    html[dir=rtl] .board .trace{transform:scaleX(-1)}
+    .board:not(.traced) .job{border-inline-start:2px solid var(--line);padding-inline-start:22px;margin-inline-start:-76px}
+    .trace .route{fill:none;stroke:var(--trace);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .trace .stub{stroke:var(--trace);stroke-width:4;stroke-linecap:round}
+    .trace .pad{fill:var(--trace)}
+    .trace .hole{fill:var(--pad-hole)}
+    .trace .pin{fill:none;stroke:var(--trace);stroke-width:2.5}
+    .board.minor .trace .route,.board.minor .trace .stub{stroke:var(--trace-2);stroke-width:2.5}
+    .board.minor .trace .pad{fill:var(--trace-2)}
+    .board.minor .trace .pin{stroke:var(--trace-2)}
+    @media (prefers-reduced-motion: no-preference){
+      .board.traced:not(.lit) .trace .route{stroke-dashoffset:var(--len)}
+      .board.traced .trace .route{stroke-dasharray:var(--len);transition:stroke-dashoffset 1.6s cubic-bezier(.45,.05,.25,1)}
+      .board.traced:not(.lit) .trace .pad,.board.traced:not(.lit) .trace .stub,.board.traced:not(.lit) .trace .hole{opacity:0}
+      .board.traced .trace .pad,.board.traced .trace .stub,.board.traced .trace .hole{transition:opacity .35s ease var(--d,0s)}
+    }
+    .job{position:relative;padding-bottom:44px}
+    .job:last-of-type{padding-bottom:8px}
     .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
     .job h3{font-size:1.15rem}
-    .job .dates{font-size:.86rem;color:var(--muted);white-space:nowrap}
-    .job .role-title{font-size:.95rem;font-weight:600;color:var(--accent);margin:2px 0 10px}
-    .job ul,.project ul{list-style:none}
+    .job .dates{font-size:.88rem;color:var(--muted);white-space:nowrap}
+    .job .role-title{font-size:.96rem;color:var(--ink);margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+    .layer{font-size:.76rem;font-weight:600;color:var(--accent-ink);border:1px solid var(--gold);border-radius:3px;padding:0 7px;line-height:1.6}
+    .board.minor .layer{color:var(--muted);border-color:var(--line)}
+    .job ul,.project ul{list-style:none;max-width:68ch}
     .job li,.project li{position:relative;padding-inline-start:18px;margin-bottom:7px}
-    .job li::before,.project li::before{content:"•";position:absolute;inset-inline-start:2px;color:var(--muted)}
+    .job li::before,.project li::before{content:"";position:absolute;inset-inline-start:2px;top:.8em;width:7px;height:2px;background:var(--muted);opacity:.7}
 
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-    .card h3{font-size:1rem;margin-bottom:14px}
+    /* Tech stack along the data path */
+    .pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink);counter-reset:stage}
+    .stage{position:relative;padding:22px 22px 6px 0;padding-inline-start:0;padding-inline-end:22px}
+    .stage + .stage{padding-inline-start:22px;border-inline-start:1px solid var(--line)}
+    .stage::before{counter-increment:stage;content:counter(stage);position:absolute;top:-13px;inset-inline-start:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);color:var(--accent-ink);font-size:.75rem;font-weight:600;display:grid;place-items:center;line-height:1}
+    .stage + .stage::before{inset-inline-start:22px}
+    .stage h3{font-size:1rem;margin:10px 0 12px}
+    .stage ul{list-style:none;font-size:.95rem;line-height:1.55}
+    .stage li{padding:3px 0}
+    .how{margin-top:34px;color:var(--muted);font-size:.95rem;max-width:68ch}
+    .how b{color:var(--ink);font-weight:600}
+
     .chips{display:flex;flex-wrap:wrap;gap:8px}
-    .chip{font-size:.84rem;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+    .chip{font-size:.84rem;padding:4px 11px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
     .tags .chip{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
     .tags .chip.award{background:var(--gold-soft);color:var(--accent-ink);font-weight:600}
-    .card,.project,.mini{transition:border-color .2s,transform .2s}
-    .card:hover,.project:hover,.mini:hover{border-color:var(--gold)}
-    .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
-    .mini{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
-    .mini h4{font-family:var(--serif);font-size:1.05rem;font-weight:600;margin-bottom:8px}
-    html[dir=rtl] .mini h4{font-family:var(--arabic)}
+    .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:4px}
+    .mini{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column}
+    .mini h4{font-size:1.05rem;margin-bottom:6px}
+    .mini p.when{font-size:.84rem;color:var(--muted);margin-bottom:8px;flex:0 0 auto}
     .mini p{font-size:.93rem;color:var(--muted);margin-bottom:14px;flex:1}
     .mini .chips{margin-bottom:14px}
-    .mini .chip{font-size:.78rem;padding:3px 10px}
-    .mini a{font-weight:600;font-size:.92rem}
+    .mini .chip{font-size:.78rem;padding:2px 9px}
+    .mini a{font-weight:600;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;align-self:flex-start}
     .metrics{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
-    .metric{background:var(--accent-soft);border-radius:10px;padding:10px 16px;min-width:110px}
-    .metric b{display:block;font-size:1.3rem;color:var(--accent);font-family:var(--serif)}
-    .metric span{font-size:.8rem;color:var(--muted)}
+    .metric{border-top:2px solid var(--gold);padding:8px 16px 0 0;min-width:120px}
+    .metric b{display:block;font-size:1.45rem;color:var(--ink);letter-spacing:-.02em}
+    .metric span{font-size:.82rem;color:var(--muted)}
 
-    .project{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px}
-    .project + .project{margin-top:26px}
-    .project h3{font-size:1.4rem;margin-bottom:6px}
-    .project .meta{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+    .project{padding:6px 0 40px;border-bottom:1px solid var(--line)}
+    .project + .project{margin-top:44px}
+    .project h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:6px}
+    .project .meta{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+    .project > p,.project .note{max-width:68ch}
     .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-    .project h4{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
-    html[dir=rtl] .project h4{font-family:var(--arabic);letter-spacing:0}
-    .project-media{margin:20px 0 4px}
-    .project-media img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+    .project h4{font-size:.98rem;color:var(--ink);margin:26px 0 8px}
+    .project-media{margin:22px 0 4px}
+    .project-media img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
     .project .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
     .more-projects{margin-top:24px;font-size:.95rem;color:var(--muted)}
-    .note{margin:18px 0 6px;padding:14px 18px;border-radius:12px;background:var(--gold-soft);border-inline-start:3px solid var(--gold);font-size:.93rem}
+    .note{margin:18px 0 6px;padding:14px 18px;border-radius:6px;background:var(--gold-soft);border-inline-start:3px solid var(--gold);font-size:.93rem}
     .note b{color:var(--accent-ink)}
-
 
     /* تكبير الصور عند الضغط */
     .zoomable{cursor:zoom-in}
@@ -233,16 +264,15 @@
     .talk{position:relative;flex:0 0 auto;width:280px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;cursor:pointer;text-align:start}
     html.lang-ar .talk{direction:rtl}
     .talk-photo{position:relative;aspect-ratio:4/3;background:var(--accent-soft);overflow:hidden}
-    .talk-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .5s ease}
+    .talk-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;}
     .talk-badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--btn);color:var(--on-accent)}
     html:not([data-theme=dark]) .talk-badge:not(.visit){color:#fff}
     .talk-badge.visit{background:var(--gold);color:#121212}
-.talk-badge.judge{background:rgba(18,18,18,.78);color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+    .talk-badge.judge{background:rgba(28,28,26,.8);color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
     .talk-info{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:14px;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.86));color:#fff;font-size:.86rem;line-height:1.55;opacity:0;transition:opacity .3s ease}
     .talk-info .when{color:#E6C76A;font-size:.78rem}
     .talk:hover .talk-info,.talk:focus-visible .talk-info,.talk.open .talk-info{opacity:1}
-    .talk:hover .talk-photo img,.talk.open .talk-photo img{transform:scale(1.05)}
-    .talk-title{padding:12px 14px 14px;font-family:var(--serif);font-weight:600;font-size:1rem;line-height:1.4}
+    .talk-title{padding:12px 14px 14px;font-family:var(--sans);font-weight:600;font-size:1rem;line-height:1.4}
     html.lang-ar .talk-title{font-family:var(--arabic)}
     @media (prefers-reduced-motion: reduce){
       .marquee{-webkit-mask-image:none;mask-image:none;direction:inherit;max-width:1000px;margin-inline:auto;padding:0 24px}
@@ -266,19 +296,33 @@
     footer{border-top:1px solid var(--line);padding:30px 0;font-size:.88rem;color:var(--muted)}
     footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
 
-    .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-    .js .reveal.in{opacity:1;transform:none}
     @media (prefers-reduced-motion: reduce){
       html{scroll-behavior:auto}
-      .js .reveal{opacity:1;transform:none;transition:none}
+    }
+    @media (max-width:860px){
+      .pipeline{grid-template-columns:1fr 1fr}
+      .stage:nth-child(3){padding-inline-start:0;border-inline-start:none}
+      .stage:nth-child(3)::before{inset-inline-start:0}
+      .stage:nth-child(n+3){border-top:1px solid var(--line);margin-top:18px;padding-top:26px}
+      .stage:nth-child(n+3)::before{top:-13px}
     }
     @media (max-width:760px){
-      section{padding:58px 0}
-      .hero{padding:56px 0 60px}
+      section{padding:60px 0}
+      .hero{padding:52px 0 60px}
       .hero-grid,.about-grid{grid-template-columns:1fr}
-      .hero-photo img{max-width:260px;height:325px;margin:30px 0 0}
-      html{scroll-padding-top:110px}
+      .hero-photo img{max-width:260px;height:325px;margin:32px 0 0}
+      .board{padding-inline-start:52px}
+      .board .trace{width:44px}
+      .board:not(.traced) .job{margin-inline-start:-52px}
       .btn{padding:11px 18px}
+    }
+    @media (max-width:520px){
+      .pipeline{grid-template-columns:1fr}
+      .stage,.stage + .stage{padding-inline-start:0;padding-inline-end:0;border-inline-start:none}
+      .stage + .stage::before,.stage:nth-child(3)::before{inset-inline-start:0}
+      .stage + .stage{border-top:1px solid var(--line);margin-top:18px;padding-top:26px}
+      .stage ul{columns:2;column-gap:16px}
+      .stage li{break-inside:avoid}
     }
     @media (max-width:1023px){
       .nav .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:6px 12px}
@@ -294,7 +338,7 @@
     }
     @media (max-width:380px){
       .nav .wrap{padding-left:14px;padding-right:14px;column-gap:8px}
-      .brand{font-size:.88rem}
+      .brand{font-size:.9rem}
       .lang-btn{padding:5px 10px}
       .theme-btn{width:34px;height:34px}
       .cert .chips{justify-content:flex-start;width:100%}
@@ -334,7 +378,7 @@
   <section id="home" class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker"><span class="en">Computer Engineer · Riyadh, Saudi Arabia</span><span class="ar">مهندس حاسب آلي · الرياض، السعودية</span></p>
+        <p class="kicker"><span class="en">Computer Engineer in Riyadh, Saudi Arabia</span><span class="ar">مهندس حاسب آلي في الرياض، السعودية</span></p>
         <h1><span class="en">Abdulmajeed Alshammari</span><span class="ar">عبدالمجيد فهد الشمري</span></h1>
         <p class="role"><span class="en">Data Engineering &amp; AI, built on a strong foundation in Embedded Systems &amp; IoT</span><span class="ar">هندسة البيانات والذكاء الاصطناعي، على أساس متين في الأنظمة المدمجة وإنترنت الأشياء</span></p>
         <p class="intro">
@@ -344,11 +388,10 @@
         <div class="cta">
           <a class="btn btn-primary" href="#projects"><span class="en">View my work</span><span class="ar">اطلع على أعمالي</span></a>
           <a class="btn btn-ghost" href="https://drive.google.com/file/d/1O4GWrzWL89h9kbh-_hEv_LQh5AcPa5Mc/view" target="_blank" rel="noopener"><span class="en">View CV</span><span class="ar">اعرض السيرة الذاتية</span></a>
-          <a class="btn btn-ghost" href="#contact"><span class="en">Get in touch</span><span class="ar">تواصل معي</span></a>
         </div>
         <p class="status">
-          <span class="en">Currently: R&amp;D Intern at Military Industries Corporation (MIC) · B.Sc. Computer Engineering, University of Hail (2026)</span>
-          <span class="ar">حاليًا: متدرب بحث وتطوير في المؤسسة العامة للصناعات العسكرية (MIC) · بكالوريوس هندسة الحاسب، جامعة حائل (2026)</span>
+          <span class="en">Currently R&amp;D Intern at Military Industries Corporation (MIC). B.Sc. Computer Engineering, University of Hail, 2026.</span>
+          <span class="ar">حاليًا متدرب بحث وتطوير في المؤسسة العامة للصناعات العسكرية (MIC). بكالوريوس هندسة الحاسب، جامعة حائل، 2026.</span>
         </p>
       </div>
       <figure class="hero-photo">
@@ -359,15 +402,14 @@
 
   <section id="about">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="en">About me</span><span class="ar">نبذة عني</span></p>
-      <h2 class="reveal"><span class="en">From hardware to data</span><span class="ar">من العتاد إلى البيانات</span></h2>
+      <h2><span class="en">From hardware to data</span><span class="ar">من العتاد إلى البيانات</span></h2>
       <div class="about-grid">
-        <div class="reveal">
+        <div>
           <p><span class="en">I'm a Computer Engineering graduate from the University of Hail (2026), based in Riyadh. I started on the hardware side of technology: embedded systems, IoT and electronics, building with Arduino, ESP32 and STM32, and working hands-on with sensors, communication protocols and real production lines.</span><span class="ar">أنا خريج هندسة حاسب آلي من جامعة حائل (2026)، وأقيم في الرياض. بدأت من الجانب العتادي للتقنية: الأنظمة المدمجة وإنترنت الأشياء والإلكترونيات، أبني بـ Arduino وESP32 وSTM32، وأعمل عمليًا مع الحساسات وبروتوكولات الاتصال وخطوط إنتاج حقيقية.</span></p>
           <p><span class="en">Supervising SMT &amp; THT production lines at IUTech changed my direction: the lines generated a constant stream of quality and process data, and collecting, cleaning and analyzing that data is where I created the most value, identifying bottlenecks in real time and reducing downtime. Since then, my focus has been data engineering and AI: building reliable pipelines and turning raw data into insight.</span><span class="ar">الإشراف على خطوط إنتاج SMT وTHT في شركة أيوتك غيّر وجهتي: كانت الخطوط تولّد تدفقًا مستمرًا من بيانات الجودة والعمليات، وكان جمع تلك البيانات وتنظيفها وتحليلها هو المكان الذي صنعت فيه أكبر قيمة، باكتشاف الاختناقات لحظيًا وتقليل التوقفات. منذ ذلك الحين أصبح تركيزي على هندسة البيانات والذكاء الاصطناعي: بناء خطوط بيانات موثوقة وتحويل البيانات الخام إلى رؤى.</span></p>
           <p><span class="en">Along the way I completed the Data Science &amp; AI Program at the Saudi Digital Academy, hands-on bootcamps at Tuwaiq Academy (Mechatronics, Microcontrollers &amp; ESP32), Cisco's IoT program and the SAFCSP drones program, and my team won 1st place at the Sustainability in Education Hackathon at King Khalid University with Makeen AI. Beyond the technical side, I led the Programming &amp; Games Club at university, a team of 30 members delivering 12 initiatives to 500+ students, and volunteered as a project supervisor at Fab Lab Hail. I value teamwork, clear communication and solving problems with people, not just code.</span><span class="ar">خلال هذه الرحلة أكملت برنامج علم البيانات والذكاء الاصطناعي من الأكاديمية السعودية الرقمية، ومعسكرات عملية في أكاديمية طويق (الميكاترونكس، وأساسيات المتحكمات وESP32)، وبرنامج إنترنت الأشياء من Cisco، وبرنامج أساسيات الدرونز من SAFCSP، وفاز فريقي بالمركز الأول في هاكاثون الاستدامة في التعليم بجامعة الملك خالد بمشروع مَكين AI. وخارج الجانب التقني، قدت نادي البرمجة والألعاب في الجامعة بفريق من 30 عضوًا قدّمنا 12 مبادرة استفاد منها أكثر من 500 طالب، وتطوعت مشرف مشاريع في فاب لاب حائل. أؤمن بالعمل الجماعي والتواصل الواضح وحل المشكلات مع الناس، لا بالكود وحده.</span></p>
         </div>
-        <aside class="facts reveal">
+        <aside class="facts">
           <h3><span class="en">Quick facts</span><span class="ar">معلومات سريعة</span></h3>
           <dl>
             <div><dt><span class="en">Location</span><span class="ar">الموقع</span></dt><dd><span class="en">Riyadh, Saudi Arabia</span><span class="ar">الرياض، السعودية</span></dd></div>
@@ -384,22 +426,22 @@
 
   <section id="experience">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="en">Experience</span><span class="ar">الخبرات</span></p>
-      <h2 class="reveal"><span class="en">Where I've worked</span><span class="ar">مسيرتي العملية</span></h2>
-      <p class="lead reveal"><span class="en">Roles across R&amp;D, production and research, all connected by hardware and data.</span><span class="ar">أدوار بين البحث والتطوير والإنتاج والبحث العلمي، يجمعها خيط واحد: العتاد والبيانات.</span></p>
+      <h2><span class="en">Where I've worked</span><span class="ar">مسيرتي العملية</span></h2>
+      <p class="lead"><span class="en">Roles across R&amp;D, production and research, all connected by hardware and data.</span><span class="ar">أدوار بين البحث والتطوير والإنتاج والبحث العلمي، يجمعها خيط واحد: العتاد والبيانات.</span></p>
 
-      <div class="job reveal">
+      <div class="board" data-trace>
+      <div class="job">
         <div class="job-head"><h3><span class="en">Military Industries Corporation (MIC)</span><span class="ar">المؤسسة العامة للصناعات العسكرية (MIC)</span></h3><span class="dates"><span class="en">Jun 2026 – Present</span><span class="ar">يونيو 2026 – الآن</span></span></div>
-        <p class="role-title"><span class="en">R&amp;D Intern</span><span class="ar">متدرب بحث وتطوير</span></p>
+        <p class="role-title"><span class="en">R&amp;D Intern</span><span class="ar">متدرب بحث وتطوير</span><span class="layer"><span class="en">Embedded</span><span class="ar">أنظمة مدمجة</span></span></p>
         <ul>
           <li><span class="en">Support embedded systems design and R&amp;D activities in a confidential, mission-critical environment.</span><span class="ar">أدعم تصميم الأنظمة المدمجة وأنشطة البحث والتطوير في بيئة سرّية وحساسة المهام.</span></li>
           <li><span class="en">Collaborate on hardware and software integration tasks across multidisciplinary teams.</span><span class="ar">أتعاون في مهام تكامل العتاد مع البرمجيات ضمن فرق متعددة التخصصات.</span></li>
         </ul>
       </div>
 
-      <div class="job reveal">
+      <div class="job">
         <div class="job-head"><h3><span class="en">IUTech</span><span class="ar">شركة أيوتك (IUTech)</span></h3><span class="dates"><span class="en">Sep 2025 – Jun 2026</span><span class="ar">سبتمبر 2025 – يونيو 2026</span></span></div>
-        <p class="role-title"><span class="en">Production Supervisor · Part-time</span><span class="ar">مشرف إنتاج · دوام جزئي</span></p>
+        <p class="role-title"><span class="en">Production Supervisor · Part-time</span><span class="ar">مشرف إنتاج · دوام جزئي</span><span class="layer"><span class="en">Data</span><span class="ar">بيانات</span></span></p>
         <ul>
           <li><span class="en">Planned and supervised SMT &amp; THT production lines, coordinating workflow, mentoring operators and technicians, and enforcing quality and safety standards.</span><span class="ar">خططت وأشرفت على خطوط إنتاج SMT وTHT، بتنسيق سير العمل وتوجيه المشغلين والفنيين وتطبيق معايير الجودة والسلامة.</span></li>
           <li><span class="en">Implemented digital manufacturing practices, integrating IoT-enabled systems for real-time monitoring of production metrics.</span><span class="ar">طبّقت ممارسات التصنيع الرقمي بدمج أنظمة إنترنت الأشياء للمراقبة اللحظية لمؤشرات الإنتاج.</span></li>
@@ -407,9 +449,9 @@
         </ul>
       </div>
 
-      <div class="job reveal">
+      <div class="job">
         <div class="job-head"><h3><span class="en">Saudi Amateur Radio Society · Manarat Hail Space Center</span><span class="ar">الجمعية السعودية لهواة اللاسلكي · مركز منارة حائل للفضاء</span></h3><span class="dates"><span class="en">Aug 2024 – Apr 2025</span><span class="ar">أغسطس 2024 – أبريل 2025</span></span></div>
-        <p class="role-title"><span class="en">IoT Student Trainee</span><span class="ar">متدرب إنترنت الأشياء</span></p>
+        <p class="role-title"><span class="en">IoT Student Trainee</span><span class="ar">متدرب إنترنت الأشياء</span><span class="layer"><span class="en">IoT</span><span class="ar">إنترنت الأشياء</span></span></p>
         <ul>
           <li><span class="en">Contributed to transforming Manarat Hail into a smart facility by implementing IoT-based monitoring and automation solutions.</span><span class="ar">أسهمت في تحويل منارة حائل إلى منشأة ذكية عبر تنفيذ حلول مراقبة وأتمتة قائمة على إنترنت الأشياء.</span></li>
           <li><span class="en">Built pipelines between embedded devices and processing layers to trigger automated responses from real-time sensor data.</span><span class="ar">بنيت مسارات بين الأجهزة المدمجة وطبقات المعالجة لتفعيل استجابات آلية من بيانات الحساسات اللحظية.</span></li>
@@ -417,81 +459,72 @@
         </ul>
       </div>
 
-      <div class="job reveal">
+      <div class="job">
         <div class="job-head"><h3><span class="en">University of Hail</span><span class="ar">جامعة حائل</span></h3><span class="dates"><span class="en">Dec 2023 – Dec 2024</span><span class="ar">ديسمبر 2023 – ديسمبر 2024</span></span></div>
-        <p class="role-title"><span class="en">Student Employee · Part-time</span><span class="ar">موظف طالب · دوام جزئي</span></p>
+        <p class="role-title"><span class="en">Student Employee · Part-time</span><span class="ar">موظف طالب · دوام جزئي</span><span class="layer"><span class="en">Hardware</span><span class="ar">عتاد</span></span></p>
         <ul>
           <li><span class="en">Prepared laboratory setups of electronic components, sensors and microcontrollers for lab exercises and student projects.</span><span class="ar">جهزت إعدادات المختبرات من مكونات إلكترونية وحساسات ومتحكمات لتمارين ومشاريع الطلاب.</span></li>
           <li><span class="en">Guided students in mounting, wiring and configuring their projects, verifying setups for accuracy and safety.</span><span class="ar">وجهت الطلاب في تركيب مشاريعهم وتوصيلها وضبطها، مع التحقق من الدقة والسلامة.</span></li>
           <li><span class="en">Supported faculty research experiments and instructors during practical sessions, and maintained lab inventory.</span><span class="ar">دعمت تجارب أعضاء هيئة التدريس البحثية والمدربين في الجلسات العملية، وأدرت مخزون المختبر.</span></li>
         </ul>
       </div>
+      </div>
 
-      <h3 class="subhead reveal"><span class="en">Volunteering &amp; Leadership</span><span class="ar">التطوع والقيادة</span></h3>
+      <h3 class="subhead"><span class="en">Volunteering &amp; Leadership</span><span class="ar">التطوع والقيادة</span></h3>
 
-      <div class="job reveal">
+      <div class="board minor" data-trace>
+      <div class="job">
         <div class="job-head"><h3><span class="en">Fab Lab Hail</span><span class="ar">فاب لاب حائل</span></h3><span class="dates"><span class="en">Jul 2024 – Sep 2025</span><span class="ar">يوليو 2024 – سبتمبر 2025</span></span></div>
-        <p class="role-title"><span class="en">Project Supervisor · Volunteer</span><span class="ar">مشرف مشاريع · تطوع</span></p>
+        <p class="role-title"><span class="en">Project Supervisor · Volunteer</span><span class="ar">مشرف مشاريع · تطوع</span><span class="layer"><span class="en">Mentoring</span><span class="ar">إرشاد</span></span></p>
         <ul>
           <li><span class="en">Supervised member projects end to end: progress tracking, task and resource coordination, and technical guidance.</span><span class="ar">أشرفت على مشاريع الأعضاء من البداية للنهاية: متابعة التقدم وتنسيق المهام والموارد وتقديم الإرشاد التقني.</span></li>
           <li><span class="en">Helped resolve technical and organizational challenges to ensure projects were completed effectively.</span><span class="ar">ساعدت في حل التحديات التقنية والتنظيمية لضمان إنجاز المشاريع بفاعلية.</span></li>
         </ul>
       </div>
 
-      <div class="job reveal">
+      <div class="job">
         <div class="job-head"><h3><a href="https://linkjar.co/PGCUOH" target="_blank" rel="noopener"><span class="en">Programming &amp; Games Club (PG Club)</span><span class="ar">نادي البرمجة والألعاب (PG Club)</span></a><span class="en"> · University of Hail</span><span class="ar"> · جامعة حائل</span></h3><span class="dates"><span class="en">May 2023 – Jul 2024</span><span class="ar">مايو 2023 – يوليو 2024</span></span></div>
-        <p class="role-title"><span class="en">Club Leader · Volunteer</span><span class="ar">قائد النادي · تطوع</span></p>
+        <p class="role-title"><span class="en">Club Leader · Volunteer</span><span class="ar">قائد النادي · تطوع</span><span class="layer"><span class="en">Leadership</span><span class="ar">قيادة</span></span></p>
         <ul>
           <li><span class="en">Progressed from Head of Media to Club Leader, leading 5+ teams of 30 members across communication, task delegation and coordination.</span><span class="ar">تدرجت من رئيس الإعلام إلى قائد النادي، قائدًا لأكثر من 5 فرق تضم 30 عضوًا في التواصل وتوزيع المهام والتنسيق.</span></li>
           <li><span class="en">Delivered 12 volunteer initiatives, 5 events and 7 technical workshops, benefiting 500+ students.</span><span class="ar">قدمنا 12 مبادرة تطوعية بين 5 فعاليات و7 ورش تقنية استفاد منها أكثر من 500 طالب.</span></li>
         </ul>
+      </div>
       </div>
     </div>
   </section>
 
   <section id="skills">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="en">Tech stack</span><span class="ar">المهارات التقنية</span></p>
-      <h2 class="reveal"><span class="en">Tools I work with</span><span class="ar">الأدوات التي أعمل بها</span></h2>
-      <div class="grid">
-        <div class="card reveal">
-          <h3><span class="en">Languages</span><span class="ar">لغات البرمجة</span></h3>
-          <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">SQL</span></div>
+      <h2><span class="en">Tools I work with</span><span class="ar">الأدوات التي أعمل بها</span></h2>
+      <p class="lead"><span class="en">Grouped along the path data takes, from the sensor that measures it to the decision it informs.</span><span class="ar">مرتّبة على مسار البيانات، من الحساس الذي يقيسها إلى القرار الذي تُبنى عليه.</span></p>
+      <div class="pipeline">
+        <div class="stage">
+          <h3><span class="en">Sensors &amp; Embedded</span><span class="ar">الحساسات والأنظمة المدمجة</span></h3>
+          <ul><li>Arduino</li><li>ESP32</li><li>STM32</li><li>C++</li><li>Sensor Integration</li><li>Communication Protocols</li><li>Soldering (IPC)</li><li>3D Modeling</li></ul>
         </div>
-        <div class="card reveal">
-          <h3><span class="en">Data Engineering &amp; AI</span><span class="ar">هندسة البيانات والذكاء الاصطناعي</span></h3>
-          <div class="chips"><span class="chip">Data Pipelines</span><span class="chip">ETL</span><span class="chip">Data Cleaning</span><span class="chip">EDA</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">Data Visualization</span></div>
+        <div class="stage">
+          <h3><span class="en">Pipelines &amp; Data</span><span class="ar">خطوط البيانات والبيانات</span></h3>
+          <ul><li>Python</li><li>SQL</li><li>Data Pipelines</li><li>ETL</li><li>Data Cleaning</li><li>EDA</li><li>Pandas</li><li>NumPy</li><li>Microsoft Azure</li><li>SQL &amp; Database Management</li></ul>
         </div>
-        <div class="card reveal">
-          <h3><span class="en">AI &amp; LLMs</span><span class="ar">الذكاء الاصطناعي والنماذج اللغوية</span></h3>
-          <div class="chips"><span class="chip">RAG</span><span class="chip">LLM Agents</span><span class="chip">Function Calling</span><span class="chip">Fine-tuning (LoRA / QLoRA)</span><span class="chip">Quantization</span><span class="chip">Computer Vision (YOLO)</span><span class="chip">OCR &amp; Speech-to-Text</span></div>
+        <div class="stage">
+          <h3><span class="en">Models &amp; AI</span><span class="ar">النماذج والذكاء الاصطناعي</span></h3>
+          <ul><li>scikit-learn</li><li>RAG</li><li>LLM Agents</li><li>Function Calling</li><li>Fine-tuning (LoRA / QLoRA)</li><li>Quantization</li><li>Computer Vision (YOLO)</li><li>OCR &amp; Speech-to-Text</li></ul>
         </div>
-        <div class="card reveal">
-          <h3><span class="en">Cloud &amp; Databases</span><span class="ar">السحابة وقواعد البيانات</span></h3>
-          <div class="chips"><span class="chip">Microsoft Azure</span><span class="chip">SQL &amp; Database Management</span></div>
-        </div>
-        <div class="card reveal">
-          <h3><span class="en">Embedded &amp; IoT</span><span class="ar">الأنظمة المدمجة وإنترنت الأشياء</span></h3>
-          <div class="chips"><span class="chip">Arduino</span><span class="chip">ESP32</span><span class="chip">STM32</span><span class="chip">Sensor Integration</span><span class="chip">Communication Protocols</span><span class="chip">Soldering (IPC)</span><span class="chip">3D Modeling</span></div>
-        </div>
-        <div class="card reveal">
-          <h3><span class="en">Tools &amp; Practices</span><span class="ar">الأدوات والممارسات</span></h3>
-          <div class="chips"><span class="chip">Git</span><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Streamlit</span><span class="chip">ROS</span><span class="chip"><span class="en">5S &amp; Continuous Improvement</span><span class="ar">5S والتحسين المستمر</span></span></div>
-        </div>
-        <div class="card reveal">
-          <h3><span class="en">Core strengths</span><span class="ar">نقاط القوة</span></h3>
-          <div class="chips"><span class="chip"><span class="en">Teamwork</span><span class="ar">عمل جماعي</span></span><span class="chip"><span class="en">Leadership</span><span class="ar">قيادة</span></span><span class="chip"><span class="en">Problem Solving</span><span class="ar">حل المشكلات</span></span><span class="chip"><span class="en">Critical Thinking</span><span class="ar">تفكير نقدي</span></span></div>
+        <div class="stage">
+          <h3><span class="en">Decisions &amp; Tools</span><span class="ar">القرارات والأدوات</span></h3>
+          <ul><li>Data Visualization</li><li>Streamlit</li><li>Git</li><li>Docker</li><li>Linux</li><li>ROS</li><li>Java</li><li><span class="en">5S &amp; Continuous Improvement</span><span class="ar">5S والتحسين المستمر</span></li></ul>
         </div>
       </div>
+      <p class="how"><b><span class="en">How I work:</span><span class="ar">طريقة عملي:</span></b> <span class="en">teamwork, leadership, problem solving and critical thinking.</span><span class="ar">العمل الجماعي، والقيادة، وحل المشكلات، والتفكير النقدي.</span></p>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="en">Projects</span><span class="ar">المشاريع</span></p>
-      <h2 class="reveal"><span class="en">Selected work</span><span class="ar">أعمال مختارة</span></h2>
+      <h2><span class="en">Selected work</span><span class="ar">أعمال مختارة</span></h2>
 
-      <article class="project reveal">
+      <article class="project">
         <h3><span class="en">Arabic &amp; English Document Q&amp;A (RAG)</span><span class="ar">نظام أسئلة وأجوبة على المستندات بالعربي والإنجليزي (RAG)</span></h3>
         <p class="meta"><span class="en">Personal project · 2026 · Live demo</span><span class="ar">مشروع شخصي · 2026 · نسخة تجريبية مباشرة</span></p>
         <div class="tags"><span class="chip">RAG</span><span class="chip">LLMs</span><span class="chip">NLP</span><span class="chip">Arabic</span><span class="chip">Evaluation</span></div>
@@ -520,7 +553,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project">
         <h3><span class="en">Makeen AI · 1st Place, Hackathon</span><span class="ar">مَكين AI · المركز الأول في الهاكاثون</span></h3>
         <p class="meta"><span class="en">Sustainability in Education Hackathon, King Khalid University · Team project</span><span class="ar">هاكاثون الاستدامة في التعليم، جامعة الملك خالد · مشروع جماعي</span></p>
         <div class="tags"><span class="chip award">🏆 1st Place</span><span class="chip">NLP</span><span class="chip">RAG</span><span class="chip">EdTech</span></div>
@@ -543,7 +576,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project">
         <h3><span class="en">Self-Learning Mobile Robot for Indoor Navigation</span><span class="ar">روبوت متنقل ذاتي التعلم للملاحة الداخلية</span></h3>
         <p class="meta"><span class="en">Graduation project · University of Hail · Six-person team · 2026</span><span class="ar">مشروع التخرج · جامعة حائل · فريق من ستة أعضاء · 2026</span></p>
         <div class="tags"><span class="chip">Robotics</span><span class="chip">Computer Vision</span><span class="chip">SLAM</span><span class="chip">ROS</span></div>
@@ -558,7 +591,7 @@
         <div class="chips"><span class="chip">ROS</span><span class="chip">Nav2</span><span class="chip">SLAM</span><span class="chip">YOLOv5</span><span class="chip">MediaPipe</span><span class="chip">Raspberry Pi 5</span><span class="chip">LiDAR</span></div>
       </article>
 
-      <article class="project reveal">
+      <article class="project">
         <h3><span class="en">Drone-Based PPE Detection</span><span class="ar">كشف معدات السلامة بالدرون</span></h3>
         <p class="meta"><span class="en">Computer vision · YOLOv8 · Real drone deployment</span><span class="ar">رؤية حاسوبية · YOLOv8 · تشغيل فعلي على درون</span></p>
         <div class="tags"><span class="chip">Computer Vision</span><span class="chip">Deep Learning</span><span class="chip">Drones</span><span class="chip">Safety</span></div>
@@ -584,131 +617,108 @@
         </div>
       </article>
 
-      <article class="project reveal">
-        <h3><span class="en">Smart Fab Lab Monitoring System</span><span class="ar">نظام المراقبة الذكي لفاب لاب</span></h3>
-        <p class="meta"><span class="en">Tuwaiq Academy Mechatronics Bootcamp → Fab Lab · 2025</span><span class="ar">معسكر الميكاترونكس بأكاديمية طويق ← فاب لاب · 2025</span></p>
-        <div class="tags"><span class="chip">IoT</span><span class="chip">Data Pipeline</span><span class="chip">Cloud</span><span class="chip">Dashboards</span></div>
-        <h4><span class="en">The problem</span><span class="ar">المشكلة</span></h4>
-        <p><span class="en">Fabrication-lab environments need continuous monitoring. Manual, periodic checks mean anomalies such as temperature drift or abnormal sensor readings get caught late, if at all.</span><span class="ar">بيئات معامل التصنيع تحتاج مراقبة مستمرة؛ الفحوصات اليدوية الدورية تعني اكتشاف الشذوذ، كانحراف الحرارة أو القراءات غير الطبيعية، متأخرًا إن اكتُشف أصلًا.</span></p>
-        <h4><span class="en">My role</span><span class="ar">دوري</span></h4>
-        <ul>
-          <li><span class="en">Developed the embedded layer: ESP32 with a suite of environmental sensors (DHT11 for temperature and humidity, and more) for real-time data acquisition.</span><span class="ar">طورت الطبقة المدمجة: ESP32 مع مجموعة حساسات بيئية (DHT11 للحرارة والرطوبة وغيرها) لالتقاط البيانات لحظيًا.</span></li>
-          <li><span class="en">Built a cloud-based data pipeline to synchronize sensor data for trend analysis and anomaly detection.</span><span class="ar">بنيت خط بيانات سحابيًا لمزامنة قراءات الحساسات لتحليل الاتجاهات واكتشاف الشذوذ.</span></li>
-          <li><span class="en">Implemented an interactive live dashboard with real-time alerts for room monitoring and performance tracking.</span><span class="ar">نفذت لوحة تحكم تفاعلية حية مع تنبيهات لحظية لمراقبة الغرفة ومتابعة الأداء.</span></li>
-        </ul>
-        <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
-        <div class="chips"><span class="chip">ESP32</span><span class="chip">DHT11 &amp; Sensors</span><span class="chip">Python</span><span class="chip">Cloud (Azure)</span><span class="chip">Real-time Dashboards</span></div>
-      </article>
-
-      <article class="project reveal">
-        <h3><span class="en">Mustame (MVP): Assistive Audio-Visual System</span><span class="ar">مُستمِع (MVP): نظام مساعد سمعي بصري</span></h3>
-        <p class="meta"><span class="en">University of Hail · Dec 2023 – 2024</span><span class="ar">جامعة حائل · ديسمبر 2023 – 2024</span></p>
-        <div class="tags"><span class="chip">Accessibility</span><span class="chip">IoT</span><span class="chip">Arduino</span><span class="chip">Sound Processing</span></div>
-        <h4><span class="en">The problem</span><span class="ar">المشكلة</span></h4>
-        <p><span class="en">People with hearing impairments can miss critical environmental sounds such as alarms, knocks and alerts, which reduces situational awareness and safety in everyday spaces.</span><span class="ar">قد يفوّت ذوو الإعاقة السمعية أصواتًا بيئية حرجة كالإنذارات والطرق والتنبيهات، ما يقلل الوعي بالمحيط والسلامة في الأماكن اليومية.</span></p>
-        <h4><span class="en">My role</span><span class="ar">دوري</span></h4>
-        <ul>
-          <li><span class="en">Built an MVP that monitors environmental sounds through sensors and sound-processing algorithms to identify critical auditory cues.</span><span class="ar">بنيت منتجًا أوليًا يراقب الأصوات البيئية عبر حساسات وخوارزميات معالجة صوت لتحديد الإشارات السمعية الحرجة.</span></li>
-          <li><span class="en">Translated detected cues into real-time visual alerts and on-screen text for the user.</span><span class="ar">حوّلت الإشارات المكتشفة إلى تنبيهات بصرية ونص فوري يظهر على الشاشة.</span></li>
-          <li><span class="en">Integrated hardware and software end to end for a responsive, data-driven experience.</span><span class="ar">دمجت العتاد والبرمجيات من الطرف إلى الطرف لتجربة متجاوبة قائمة على البيانات.</span></li>
-        </ul>
-        <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
-        <div class="chips"><span class="chip">Arduino</span><span class="chip">Sound Sensors</span><span class="chip">Signal Processing</span><span class="chip">Real-time Display</span></div>
-      </article>
-
-      <h3 class="subhead reveal"><span class="en">More builds</span><span class="ar">مشاريع أخرى</span></h3>
+      <h3 class="subhead"><span class="en">More builds</span><span class="ar">مشاريع أخرى</span></h3>
       <div class="mini-grid">
-        <div class="mini reveal">
+        <div class="mini">
+          <h4><span class="en">Smart Fab Lab Monitoring System</span><span class="ar">نظام المراقبة الذكي لفاب لاب</span></h4>
+          <p class="when"><span class="en">Tuwaiq Academy Mechatronics Bootcamp, Fab Lab, 2025</span><span class="ar">معسكر الميكاترونكس بأكاديمية طويق، فاب لاب، 2025</span></p>
+          <p><span class="en">ESP32 environmental sensors feed a cloud pipeline that tracks trends, flags anomalies and drives a live dashboard with real-time alerts for the lab.</span><span class="ar">حساسات بيئية مع ESP32 تغذي خط بيانات سحابيًا يتتبع الاتجاهات ويكتشف الشذوذ، ويشغّل لوحة حية بتنبيهات لحظية للمعمل.</span></p>
+          <div class="chips"><span class="chip">ESP32</span><span class="chip">DHT11 &amp; Sensors</span><span class="chip">Python</span><span class="chip">Cloud (Azure)</span><span class="chip">Real-time Dashboards</span></div>
+        </div>
+        <div class="mini">
+          <h4><span class="en">Mustame (MVP): Assistive Audio-Visual System</span><span class="ar">مُستمِع (MVP): نظام مساعد سمعي بصري</span></h4>
+          <p class="when"><span class="en">University of Hail, 2023–2024</span><span class="ar">جامعة حائل، 2023–2024</span></p>
+          <p><span class="en">An assistive MVP that picks up alarms, knocks and alerts and turns them into real-time visual alerts and on-screen text for people with hearing impairments.</span><span class="ar">منتج أولي مساعد يلتقط الإنذارات والطرق والتنبيهات ويحوّلها إلى تنبيهات بصرية ونص فوري على الشاشة لذوي الإعاقة السمعية.</span></p>
+          <div class="chips"><span class="chip">Arduino</span><span class="chip">Sound Sensors</span><span class="chip">Signal Processing</span><span class="chip">Real-time Display</span></div>
+        </div>
+        <div class="mini">
           <h4><span class="en">Room Monitoring Dashboard</span><span class="ar">لوحة مراقبة الغرفة</span></h4>
           <p><span class="en">ESP32 sensors stream temperature, humidity, light and door status to Firebase, with live charts, a security mode and Telegram alerts.</span><span class="ar">حساسات ESP32 ترسل الحرارة والرطوبة والإضاءة وحالة الباب إلى Firebase، مع رسوم حية ووضع أمان وتنبيهات Telegram.</span></p>
           <div class="chips"><span class="chip">ESP32</span><span class="chip">Firebase</span><span class="chip">JavaScript</span><span class="chip">Telegram Bot</span></div>
-          <a href="https://github.com/Abdulmajeed-Fahad/room" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="ar">على GitHub ←</span></a>
+          <a href="https://github.com/Abdulmajeed-Fahad/room" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">على GitHub</span></a>
         </div>
-        <div class="mini reveal">
+        <div class="mini">
           <h4><span class="en">Smart Environmental Monitoring</span><span class="ar">نظام المراقبة البيئية الذكي</span></h4>
           <p><span class="en">ESP32 station with DHT22, MQ-2 gas sensor and RTC, showing live readings on a TFT screen with buzzer alerts for gas leaks and high heat.</span><span class="ar">محطة ESP32 مع DHT22 وحساس الغاز MQ-2 وساعة RTC، تعرض القراءات على شاشة TFT مع إنذار صوتي لتسرب الغاز والحرارة العالية.</span></p>
           <div class="chips"><span class="chip">ESP32</span><span class="chip">C++</span><span class="chip">Sensors</span><span class="chip">TFT</span></div>
-          <a href="https://github.com/Abdulmajeed-Fahad/Smart-Environmental-Monitoring" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="ar">على GitHub ←</span></a>
+          <a href="https://github.com/Abdulmajeed-Fahad/Smart-Environmental-Monitoring" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">على GitHub</span></a>
         </div>
-        <div class="mini reveal">
+        <div class="mini">
           <h4><span class="en">Mosque Control System</span><span class="ar">نظام التحكم بالمسجد</span></h4>
           <p><span class="en">Bilingual control dashboard for lights, AC, doors and restrooms with live stats and dark mode, designed for ESP32 control over MQTT.</span><span class="ar">لوحة تحكم ثنائية اللغة للإضاءة والتكييف والأبواب ودورات المياه مع إحصائيات حية ووضع ليلي، مصممة للربط مع ESP32 عبر MQTT.</span></p>
           <div class="chips"><span class="chip">HTML/CSS/JS</span><span class="chip">IoT</span><span class="chip">MQTT</span></div>
-          <a href="https://github.com/Abdulmajeed-Fahad/Mosque-Control-System" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="ar">على GitHub ←</span></a>
+          <a href="https://github.com/Abdulmajeed-Fahad/Mosque-Control-System" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">على GitHub</span></a>
         </div>
       </div>
 
-      <p class="more-projects reveal"><span class="en">More on </span><span class="ar">المزيد على </span><a href="https://github.com/Abdulmajeed-Fahad" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p class="more-projects"><span class="en">More on </span><span class="ar">المزيد على </span><a href="https://github.com/Abdulmajeed-Fahad" target="_blank" rel="noopener">GitHub</a>.</p>
     </div>
   </section>
 
   <section id="talks" hidden>
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="en">Talks &amp; Visits</span><span class="ar">دورات وزيارات</span></p>
-      <h2 class="reveal"><span class="en">Talks &amp; Visits</span><span class="ar">دورات وزيارات</span></h2>
-      <p class="lead reveal"><span class="en">Courses I delivered, competitions I judged, and official visits I presented at or took part in. Hover or tap a card for the details, and click it to see the photos.</span><span class="ar">دورات قدّمتها، ومسابقات شاركت في تحكيمها، وزيارات رسمية قدّمت فيها أو شاركت بها. مرّر أو المس البطاقة لعرض التفاصيل، واضغط عليها لعرض الصور.</span></p>
+      <h2><span class="en">Talks &amp; Visits</span><span class="ar">دورات وزيارات</span></h2>
+      <p class="lead"><span class="en">Courses I delivered, competitions I judged, and official visits I presented at or took part in. Hover or tap a card for the details, and click it to see the photos.</span><span class="ar">دورات قدّمتها، ومسابقات شاركت في تحكيمها، وزيارات رسمية قدّمت فيها أو شاركت بها. مرّر أو المس البطاقة لعرض التفاصيل، واضغط عليها لعرض الصور.</span></p>
     </div>
-    <div class="marquee reveal" id="talksMarquee"><div class="marquee-track" id="talksTrack"></div></div>
+    <div class="marquee" id="talksMarquee"><div class="marquee-track" id="talksTrack"></div></div>
   </section>
 
   <section id="certifications">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="en">Certifications &amp; training</span><span class="ar">الشهادات والدورات</span></p>
-      <h2 class="reveal"><span class="en">What I've trained in</span><span class="ar">ما تدربت عليه</span></h2>
+      <h2><span class="en">What I've trained in</span><span class="ar">ما تدربت عليه</span></h2>
 
       <!-- صور الشهادات: احفظ الصورة في assets/certs/<data-cert>.jpg ثم أضف اسمها إلى CERT_IMAGES في السكربت أسفل الصفحة -->
-      <div class="cert reveal">
+      <div class="cert">
         <div class="cert-thumb noimg" aria-hidden="true" data-cert="makeen-hackathon" data-alt="Sustainability in Education Hackathon first place certificate"></div>
         <div class="cert-body"><h3><span class="en">🏆 1st Place · Sustainability in Education Hackathon</span><span class="ar">🏆 المركز الأول · هاكاثون الاستدامة في التعليم</span></h3><p class="org"><span class="en">King Khalid University · Makeen AI</span><span class="ar">جامعة الملك خالد · مَكين AI</span></p></div>
         <div class="chips"><span class="chip">NLP</span><span class="chip">RAG</span><span class="chip">EdTech</span></div>
       </div>
 
-      <div class="cert reveal">
+      <div class="cert">
         <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-engineering-design" data-alt="Tuwaiq Academy Engineering Solutions Design and Manufacturing certificate"></div>
         <div class="cert-body"><h3><span class="en">Engineering Solutions Design &amp; Manufacturing</span><span class="ar">تصميم وتصنيع الحلول الهندسية</span></h3><p class="org"><span class="en">Tuwaiq Academy · Oct 2026</span><span class="ar">أكاديمية طويق · أكتوبر 2026</span></p></div>
         <div class="chips"><span class="chip">Product Design</span><span class="chip">Manufacturing</span></div>
       </div>
 
-      <div class="cert reveal">
+      <div class="cert">
         <div class="cert-thumb noimg" aria-hidden="true" data-cert="data-science-ai" data-alt="Data Science and AI certificate"></div>
         <div class="cert-body"><h3><span class="en">Data Science &amp; AI Program</span><span class="ar">برنامج علم البيانات والذكاء الاصطناعي</span></h3><p class="org"><span class="en">Saudi Digital Academy (MCIT) · Nov 2024</span><span class="ar">الأكاديمية السعودية الرقمية (وزارة الاتصالات) · نوفمبر 2024</span></p></div>
         <div class="chips"><span class="chip">Python</span><span class="chip">AI</span><span class="chip">Machine Learning</span><span class="chip">EDA</span></div>
       </div>
 
-      <div class="cert reveal">
+      <div class="cert">
         <div class="cert-thumb noimg" aria-hidden="true" data-cert="cisco-iot" data-alt="Cisco Introduction to IoT certificate"></div>
         <div class="cert-body"><h3><span class="en">Introduction to Internet of Things</span><span class="ar">مقدمة في إنترنت الأشياء</span></h3><p class="org"><span class="en">Cisco Networking Academy · Jun 2025</span><span class="ar">أكاديمية Cisco للشبكات · يونيو 2025</span></p></div>
         <div class="chips"><span class="chip">IoT</span><span class="chip">AI</span><span class="chip">Digital Transformation</span></div>
       </div>
 
-      <div class="cert reveal">
+      <div class="cert">
         <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-mechatronics" data-alt="Tuwaiq Academy Mechatronics Bootcamp certificate"></div>
         <div class="cert-body"><h3><span class="en">Fundamentals of Mechatronics Bootcamp</span><span class="ar">معسكر أساسيات الميكاترونكس</span></h3><p class="org"><span class="en">Tuwaiq Academy · Jul 2025</span><span class="ar">أكاديمية طويق · يوليو 2025</span></p></div>
         <div class="chips"><span class="chip">Microcontrollers</span><span class="chip">Electronics</span><span class="chip">3D Modeling</span><span class="chip">Soldering</span></div>
       </div>
 
-      <div class="cert reveal">
+      <div class="cert">
         <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-esp32" data-alt="Tuwaiq Academy ESP32 certificate"></div>
         <div class="cert-body"><h3><span class="en">Fundamentals of Microcontroller &amp; ESP32</span><span class="ar">أساسيات المتحكمات الدقيقة وESP32</span></h3><p class="org"><span class="en">Tuwaiq Academy · Jul 2025</span><span class="ar">أكاديمية طويق · يوليو 2025</span></p></div>
         <div class="chips"><span class="chip">Embedded Programming</span><span class="chip">IoT</span></div>
       </div>
 
-      <div class="cert reveal">
+      <div class="cert">
         <div class="cert-thumb noimg" aria-hidden="true" data-cert="safcsp-drones" data-alt="SAFCSP Fundamentals of Drones certificate"></div>
         <div class="cert-body"><h3><span class="en">Fundamentals of Drones Program</span><span class="ar">برنامج أساسيات الدرونز</span></h3><p class="org"><span class="en">SAFCSP · May 2025</span><span class="ar">الاتحاد السعودي للأمن السيبراني والبرمجة والدرونز · مايو 2025</span></p></div>
         <div class="chips"><span class="chip">UAS / UAV</span><span class="chip">Sensors</span><span class="chip">Communication</span></div>
       </div>
 
-      <p class="cert-note reveal"><span class="en">Full credentials are available on </span><span class="ar">جميع الاعتمادات متاحة على </span><a href="https://www.linkedin.com/in/abdulmajeed-al-shammari-2625a3287" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <p class="cert-note"><span class="en">Full credentials are available on </span><span class="ar">جميع الاعتمادات متاحة على </span><a href="https://www.linkedin.com/in/abdulmajeed-al-shammari-2625a3287" target="_blank" rel="noopener">LinkedIn</a>.</p>
     </div>
   </section>
 
   <section id="contact">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="en">Contact</span><span class="ar">تواصل</span></p>
-      <h2 class="reveal"><span class="en">Let's talk</span><span class="ar">لنتحدث</span></h2>
-      <p class="lead reveal"><span class="en">Open to data engineering and AI opportunities, collaborations, and good conversations about hardware and data.</span><span class="ar">منفتح على فرص هندسة البيانات والذكاء الاصطناعي، والتعاون المشترك، والنقاشات الممتعة عن العتاد والبيانات.</span></p>
-      <div class="contact-links reveal">
+      <h2><span class="en">Let's talk</span><span class="ar">لنتحدث</span></h2>
+      <p class="lead"><span class="en">Open to data engineering and AI opportunities, collaborations, and good conversations about hardware and data.</span><span class="ar">منفتح على فرص هندسة البيانات والذكاء الاصطناعي، والتعاون المشترك، والنقاشات الممتعة عن العتاد والبيانات.</span></p>
+      <div class="contact-links">
         <a class="btn btn-primary" href="mailto:majeed142425@gmail.com"><span class="en">Email me</span><span class="ar">راسلني</span></a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdulmajeed-al-shammari-2625a3287" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/Abdulmajeed-Fahad" target="_blank" rel="noopener">GitHub</a>
@@ -716,7 +726,7 @@
         <a class="btn btn-ghost" href="https://x.com/rpplu2" target="_blank" rel="noopener">X</a>
         <a class="btn btn-ghost" href="https://linktr.ee/abdulmajeed.alshammari" target="_blank" rel="noopener">Linktree</a>
       </div>
-      <p class="contact-meta reveal"><a href="mailto:majeed142425@gmail.com">majeed142425@gmail.com</a> · <a href="tel:+966532665388" dir="ltr">+966&nbsp;53&nbsp;266&nbsp;5388</a> · <span class="en">Riyadh, Saudi Arabia</span><span class="ar">الرياض، السعودية</span></p>
+      <p class="contact-meta"><a href="mailto:majeed142425@gmail.com">majeed142425@gmail.com</a> · <a href="tel:+966532665388" dir="ltr">+966&nbsp;53&nbsp;266&nbsp;5388</a> · <span class="en">Riyadh, Saudi Arabia</span><span class="ar">الرياض، السعودية</span></p>
     </div>
   </section>
 
@@ -905,15 +915,52 @@
     });
   })();
 
-  // ظهور تدريجي خفيف
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var ro = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
-    }, { threshold: .12 });
-    document.querySelectorAll('.reveal').forEach(function(el){ ro.observe(el); });
+  // مسار الخبرات الذهبي: يُرسم من مواقع الأدوار الفعلية، وينعكس تلقائيًا في العربي عبر CSS
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs){ var e = document.createElementNS(SVGNS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function buildTraces(){
+    document.querySelectorAll('.board[data-trace]').forEach(function(board){
+      var old = board.querySelector('svg.trace'); if (old) old.remove();
+      var svg = el('svg', { 'class': 'trace', 'aria-hidden': 'true', focusable: 'false' });
+      board.insertBefore(svg, board.firstChild);
+      board.classList.add('traced');
+      var W = svg.getBoundingClientRect().width, H = board.offsetHeight;
+      var r = W < 50 ? 6.5 : 8, lanes = [W * 0.26, W * 0.66], bend = W * 0.4;
+      var top = board.getBoundingClientRect().top;
+      var pts = Array.prototype.map.call(board.querySelectorAll('.job'), function(job, i){
+        var h = job.querySelector('h3'), hr = h.getBoundingClientRect();
+        var lh = parseFloat(getComputedStyle(h).lineHeight) || 24;
+        return { x: lanes[i % 2], y: Math.round(hr.top - top + lh / 2) };
+      });
+      if (!pts.length) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var endY = H - 4, d = 'M' + pts[0].x + ' ' + Math.max(0, pts[0].y - 26) + ' V' + pts[0].y;
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i], dx = Math.abs(b.x - a.x), by = b.y - 30 - dx;
+        d += ' V' + by + ' L' + b.x + ' ' + (by + dx) + ' V' + b.y;
+      }
+      var last = pts[pts.length - 1];
+      d += ' V' + (endY - 14);
+      var route = el('path', { 'class': 'route', d: d }); svg.appendChild(route);
+      // pin header at the end of the trace
+      svg.appendChild(el('rect', { 'class': 'pin', x: last.x - 6, y: endY - 14, width: 12, height: 12, rx: 1.5 }));
+      pts.forEach(function(pt){
+        var delay = (pt.y / Math.max(H, 1) * 1.4).toFixed(2) + 's';
+        var stub = el('line', { 'class': 'stub', x1: pt.x, y1: pt.y, x2: W + 2, y2: pt.y }); stub.style.setProperty('--d', delay); svg.appendChild(stub);
+        var pad = el('circle', { 'class': 'pad', cx: pt.x, cy: pt.y, r: r }); pad.style.setProperty('--d', delay); svg.appendChild(pad);
+        var hole = el('circle', { 'class': 'hole', cx: pt.x, cy: pt.y, r: r * 0.38 }); hole.style.setProperty('--d', delay); svg.appendChild(hole);
+      });
+      board.style.setProperty('--len', Math.ceil(route.getTotalLength()));
+    });
   }
+  buildTraces();
+  var traceObs = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('lit'); traceObs.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.board[data-trace]').forEach(function(b){ traceObs.observe(b); });
+  var traceTimer; window.addEventListener('resize', function(){ clearTimeout(traceTimer); traceTimer = setTimeout(buildTraces, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildTraces);
+  langBtn.addEventListener('click', function(){ requestAnimationFrame(buildTraces); });
 
   // تمييز القسم النشط في القائمة
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav ul a'));
