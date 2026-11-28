@@ -236,7 +236,14 @@
     .project > p,.project .note{max-width:68ch}
     .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
     .project h4{font-size:.98rem;color:var(--ink);margin:26px 0 8px}
-    .project-media{margin:22px 0 4px}
+    .project-media{margin:0 0 4px}
+    .cs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 48px;align-items:start;margin-top:4px}
+    .cs-main > h4:first-child,.cs-side > h4:first-child{margin-top:6px}
+    .cs-side > * + *{margin-top:0}
+    .cs-side > h4{margin-top:22px}
+    .cs-side .metrics{margin-top:0}
+    .cs-side > .project-media + h4,.cs-side > .project-media + .metrics{margin-top:22px}
+    .cs-side .links{margin-top:22px}
     .project-media img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
     .project .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
     .more-projects{margin-top:24px;font-size:.95rem;color:var(--muted)}
@@ -245,7 +252,7 @@
 
     /* تكبير الصور عند الضغط */
     .zoomable{cursor:zoom-in}
-    .media-hint{font-size:.82rem;color:var(--muted);margin-top:8px;text-align:center}
+    .media-hint{font-size:.84rem;color:var(--muted);margin-top:8px}
     .lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
     .lightbox.open{display:block}
     .lightbox .lb-stage{min-height:100%;min-width:100%;display:flex;align-items:center;justify-content:center;padding:56px 12px 20px;width:max-content;max-width:none}
@@ -305,6 +312,11 @@
       .stage:nth-child(3)::before{inset-inline-start:0}
       .stage:nth-child(n+3){border-top:1px solid var(--line);margin-top:18px;padding-top:26px}
       .stage:nth-child(n+3)::before{top:-13px}
+    }
+    @media (max-width:860px){
+      .cs{display:flex;flex-direction:column;gap:0}
+      .cs-main,.cs-side{display:contents}
+      .cs .project-media{order:-1;margin:4px 0 6px}
     }
     @media (max-width:760px){
       section{padding:60px 0}
@@ -528,28 +540,34 @@
         <h3><span class="en">Arabic &amp; English Document Q&amp;A (RAG)</span><span class="ar">نظام أسئلة وأجوبة على المستندات بالعربي والإنجليزي (RAG)</span></h3>
         <p class="meta"><span class="en">Personal project · 2026 · Live demo</span><span class="ar">مشروع شخصي · 2026 · نسخة تجريبية مباشرة</span></p>
         <div class="tags"><span class="chip">RAG</span><span class="chip">LLMs</span><span class="chip">NLP</span><span class="chip">Arabic</span><span class="chip">Evaluation</span></div>
-        <h4><span class="en">The problem</span><span class="ar">المشكلة</span></h4>
-        <p><span class="en">Long Arabic and English PDF reports are slow to search, and generic chatbots answer confidently even when the documents do not contain the answer.</span><span class="ar">التقارير الطويلة بصيغة PDF بالعربي والإنجليزي صعبة البحث، والمحادثات العامة تجاوب بثقة حتى لو المعلومة مو موجودة في المستندات.</span></p>
-        <div class="note">
-          <p><b><span class="en">Note:</span><span class="ar">تنويه:</span></b> <span class="en">The four test reports were chosen on purpose because their PDFs are hard to read correctly. Standard PDF tools return broken Arabic from them: the لا and الله ligatures come out reversed, right-to-left lines are in the wrong order, and words are split or glued together. They also have two-column pages, headers and footers mixed into the text, hidden text that is invisible on the page, and page numbers in the PDF viewer that differ from the numbers printed on the paper. I rebuilt the text from the position of every letter on the page, which took broken Arabic words from 361 to 0 and correct reading order from 68% to 91% on the hardest report.</span><span class="ar">التقارير الأربعة اختيرت عمدًا لأن ملفاتها صعبة القراءة بشكل صحيح. أدوات قراءة PDF المعروفة ترجع منها نصًا عربيًا مكسورًا: «لا» و«الله» تطلع مقلوبة، والأسطر من اليمين لليسار بترتيب خاطئ، والكلمات مقسومة أو ملتصقة. وفيها كذلك صفحات بعمودين، ورؤوس وتذييلات مختلطة بالنص، ونص مخفي ما يظهر في الصفحة، وأرقام صفحات في عارض PDF تختلف عن الأرقام المطبوعة على الورق. أعدت بناء النص من موقع كل حرف في الصفحة، فنزلت الكلمات العربية المكسورة من 361 إلى 0، وارتفعت صحة ترتيب القراءة من 68% إلى 91% في أصعب تقرير.</span></p>
-        </div>
-        <h4><span class="en">What I built</span><span class="ar">ما بنيته</span></h4>
-        <ul>
-          <li><span class="en">End-to-end RAG pipeline: PDF extraction with OCR for scanned pages, bilingual chunking, embeddings, vector search and streamed answers.</span><span class="ar">خط RAG كامل: استخراج نصوص PDF مع OCR للصفحات الممسوحة، وتقسيم ثنائي اللغة، وتضمينات، وبحث متجهي، وإجابات متدفقة.</span></li>
-          <li><span class="en">Every answer cites the file and page; questions with no answer in the documents get an explicit "no information" reply instead of a guess.</span><span class="ar">كل إجابة توثّق الملف ورقم الصفحة، والسؤال اللي ما له جواب في المستندات يرجع له رد صريح بعدم وجود معلومة بدل التخمين.</span></li>
-          <li><span class="en">Cross-language questions, chat memory for follow-ups, PDF upload, fallback models, Docker, and an automated evaluation suite.</span><span class="ar">أسئلة بلغة غير لغة المستند، وذاكرة محادثة للمتابعة، ورفع ملفات PDF، ونماذج احتياطية، وDocker، ومجموعة تقييم آلية.</span></li>
-        </ul>
-        <h4><span class="en">Results (automated evaluation)</span><span class="ar">النتائج (تقييم آلي)</span></h4>
-        <div class="metrics">
-          <div class="metric"><b>96%</b><span class="en">retrieval hit</span><span class="ar">دقة الاسترجاع</span></div>
-          <div class="metric"><b>91%</b><span class="en">answers correct</span><span class="ar">إجابات صحيحة</span></div>
-          <div class="metric"><b>100%</b><span class="en">grounded in sources</span><span class="ar">مستندة للمصادر</span></div>
-          <div class="metric"><b dir="ltr">2.4 s</b><span class="en">to first words</span><span class="ar">لأول كلمة</span></div>
-        </div>
-        <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">Embeddings</span><span class="chip">Tesseract OCR</span><span class="chip">Streamlit</span><span class="chip">Docker</span></div>
-        <div class="links">
-          <a class="btn btn-primary" href="https://arabic-english-doc-rag.streamlit.app" target="_blank" rel="noopener"><span class="en">Try the live demo</span><span class="ar">جرّب النسخة المباشرة</span></a>
+        <div class="cs">
+          <div class="cs-main">
+            <h4><span class="en">The problem</span><span class="ar">المشكلة</span></h4>
+            <p><span class="en">Long Arabic and English PDF reports are slow to search, and generic chatbots answer confidently even when the documents do not contain the answer.</span><span class="ar">التقارير الطويلة بصيغة PDF بالعربي والإنجليزي صعبة البحث، والمحادثات العامة تجاوب بثقة حتى لو المعلومة مو موجودة في المستندات.</span></p>
+            <div class="note">
+              <p><b><span class="en">Note:</span><span class="ar">تنويه:</span></b> <span class="en">The four test reports were chosen on purpose because their PDFs are hard to read correctly. Standard PDF tools return broken Arabic from them: the لا and الله ligatures come out reversed, right-to-left lines are in the wrong order, and words are split or glued together. They also have two-column pages, headers and footers mixed into the text, hidden text that is invisible on the page, and page numbers in the PDF viewer that differ from the numbers printed on the paper. I rebuilt the text from the position of every letter on the page, which took broken Arabic words from 361 to 0 and correct reading order from 68% to 91% on the hardest report.</span><span class="ar">التقارير الأربعة اختيرت عمدًا لأن ملفاتها صعبة القراءة بشكل صحيح. أدوات قراءة PDF المعروفة ترجع منها نصًا عربيًا مكسورًا: «لا» و«الله» تطلع مقلوبة، والأسطر من اليمين لليسار بترتيب خاطئ، والكلمات مقسومة أو ملتصقة. وفيها كذلك صفحات بعمودين، ورؤوس وتذييلات مختلطة بالنص، ونص مخفي ما يظهر في الصفحة، وأرقام صفحات في عارض PDF تختلف عن الأرقام المطبوعة على الورق. أعدت بناء النص من موقع كل حرف في الصفحة، فنزلت الكلمات العربية المكسورة من 361 إلى 0، وارتفعت صحة ترتيب القراءة من 68% إلى 91% في أصعب تقرير.</span></p>
+            </div>
+            <h4><span class="en">What I built</span><span class="ar">ما بنيته</span></h4>
+            <ul>
+              <li><span class="en">End-to-end RAG pipeline: PDF extraction with OCR for scanned pages, bilingual chunking, embeddings, vector search and streamed answers.</span><span class="ar">خط RAG كامل: استخراج نصوص PDF مع OCR للصفحات الممسوحة، وتقسيم ثنائي اللغة، وتضمينات، وبحث متجهي، وإجابات متدفقة.</span></li>
+              <li><span class="en">Every answer cites the file and page; questions with no answer in the documents get an explicit "no information" reply instead of a guess.</span><span class="ar">كل إجابة توثّق الملف ورقم الصفحة، والسؤال اللي ما له جواب في المستندات يرجع له رد صريح بعدم وجود معلومة بدل التخمين.</span></li>
+              <li><span class="en">Cross-language questions, chat memory for follow-ups, PDF upload, fallback models, Docker, and an automated evaluation suite.</span><span class="ar">أسئلة بلغة غير لغة المستند، وذاكرة محادثة للمتابعة، ورفع ملفات PDF، ونماذج احتياطية، وDocker، ومجموعة تقييم آلية.</span></li>
+            </ul>
+          </div>
+          <div class="cs-side">
+            <h4><span class="en">Results (automated evaluation)</span><span class="ar">النتائج (تقييم آلي)</span></h4>
+            <div class="metrics">
+              <div class="metric"><b>96%</b><span class="en">retrieval hit</span><span class="ar">دقة الاسترجاع</span></div>
+              <div class="metric"><b>91%</b><span class="en">answers correct</span><span class="ar">إجابات صحيحة</span></div>
+              <div class="metric"><b>100%</b><span class="en">grounded in sources</span><span class="ar">مستندة للمصادر</span></div>
+              <div class="metric"><b dir="ltr">2.4 s</b><span class="en">to first words</span><span class="ar">لأول كلمة</span></div>
+            </div>
+            <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">Embeddings</span><span class="chip">Tesseract OCR</span><span class="chip">Streamlit</span><span class="chip">Docker</span></div>
+            <div class="links">
+              <a class="btn btn-primary" href="https://arabic-english-doc-rag.streamlit.app" target="_blank" rel="noopener"><span class="en">Try the live demo</span><span class="ar">جرّب النسخة المباشرة</span></a>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -557,22 +575,28 @@
         <h3><span class="en">Makeen AI · 1st Place, Hackathon</span><span class="ar">مَكين AI · المركز الأول في الهاكاثون</span></h3>
         <p class="meta"><span class="en">Sustainability in Education Hackathon, King Khalid University · Team project</span><span class="ar">هاكاثون الاستدامة في التعليم، جامعة الملك خالد · مشروع جماعي</span></p>
         <div class="tags"><span class="chip award">🏆 1st Place</span><span class="chip">NLP</span><span class="chip">RAG</span><span class="chip">EdTech</span></div>
-        <figure class="project-media">
-          <picture><source srcset="assets/projects/makeen-journey.webp" type="image/webp"><img src="assets/projects/makeen-journey.jpg" width="1952" height="1024" decoding="async" alt="Makeen AI journey: hackathon venue, the platform, 1st place announcement, award on stage, team with the prize, certificate" loading="lazy"></picture>
-          <figcaption class="media-hint"><span class="en">1 Venue · 2 The platform · 3 1st place announcement · 4 Award on stage · 5 The team · 6 Certificate. Click to enlarge.</span><span class="ar">1 مقر الهاكاثون · 2 المنصة · 3 إعلان المركز الأول · 4 التتويج · 5 الفريق · 6 الشهادة. اضغط للتكبير.</span></figcaption>
-        </figure>
-        <h4><span class="en">The problem</span><span class="ar">المشكلة</span></h4>
-        <p><span class="en">Much of what is explained in the lecture hall never reaches the slides, and Arabic-speaking students studying in English struggle with technical terms.</span><span class="ar">كثير مما يُشرح في القاعة ما يوصل للسلايدات، والطلاب العرب اللي يدرسون تخصصات علمية بالإنجليزي يواجهون صعوبة في المصطلحات.</span></p>
-        <h4><span class="en">My role</span><span class="ar">دوري</span></h4>
-        <ul>
-          <li><span class="en">Owned the NLP architecture: a RAG system that turns lecture PDFs and recorded audio into summaries, flashcards and quizzes.</span><span class="ar">مسؤول عن معمارية معالجة اللغة: نظام RAG يحوّل ملفات المحاضرات وتسجيلاتها الصوتية إلى ملخصات وبطاقات تعليمية واختبارات.</span></li>
-          <li><span class="en">Built OCR and speech-to-text into the pipeline, so details the lecturer said aloud but did not put on the slides are captured and added.</span><span class="ar">دمجت OCR وتحويل الكلام لنص داخل خط المعالجة، عشان المعلومات اللي قالها الدكتور وما كانت في السلايدات تُلتقط وتُضاف.</span></li>
-          <li><span class="en">Gap checking against the slides plus a bilingual (English–Arabic) term glossary next to every lecture.</span><span class="ar">مقارنة بالسلايدات لاكتشاف الفجوات، مع قاموس مصطلحات (إنجليزي–عربي) بجانب كل محاضرة.</span></li>
-        </ul>
-        <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
-        <div class="chips"><span class="chip">RAG</span><span class="chip">LLMs</span><span class="chip">Whisper (STT)</span><span class="chip">OCR</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div>
-        <div class="links">
-          <a class="btn btn-ghost" href="https://github.com/Abdulmajeed-Fahad/Attached-Assets" target="_blank" rel="noopener"><span class="en">Source code on GitHub</span><span class="ar">الكود المصدري على GitHub</span></a>
+        <div class="cs">
+          <div class="cs-main">
+            <h4><span class="en">The problem</span><span class="ar">المشكلة</span></h4>
+            <p><span class="en">Much of what is explained in the lecture hall never reaches the slides, and Arabic-speaking students studying in English struggle with technical terms.</span><span class="ar">كثير مما يُشرح في القاعة ما يوصل للسلايدات، والطلاب العرب اللي يدرسون تخصصات علمية بالإنجليزي يواجهون صعوبة في المصطلحات.</span></p>
+            <h4><span class="en">My role</span><span class="ar">دوري</span></h4>
+            <ul>
+              <li><span class="en">Owned the NLP architecture: a RAG system that turns lecture PDFs and recorded audio into summaries, flashcards and quizzes.</span><span class="ar">مسؤول عن معمارية معالجة اللغة: نظام RAG يحوّل ملفات المحاضرات وتسجيلاتها الصوتية إلى ملخصات وبطاقات تعليمية واختبارات.</span></li>
+              <li><span class="en">Built OCR and speech-to-text into the pipeline, so details the lecturer said aloud but did not put on the slides are captured and added.</span><span class="ar">دمجت OCR وتحويل الكلام لنص داخل خط المعالجة، عشان المعلومات اللي قالها الدكتور وما كانت في السلايدات تُلتقط وتُضاف.</span></li>
+              <li><span class="en">Gap checking against the slides plus a bilingual (English–Arabic) term glossary next to every lecture.</span><span class="ar">مقارنة بالسلايدات لاكتشاف الفجوات، مع قاموس مصطلحات (إنجليزي–عربي) بجانب كل محاضرة.</span></li>
+            </ul>
+          </div>
+          <div class="cs-side">
+            <figure class="project-media">
+              <picture><source srcset="assets/projects/makeen-journey-1280.webp" type="image/webp"><img src="assets/projects/makeen-journey-1280.jpg" width="1280" height="671" data-full="assets/projects/makeen-journey.jpg" decoding="async" alt="Makeen AI journey: hackathon venue, the platform, 1st place announcement, award on stage, team with the prize, certificate" loading="lazy"></picture>
+              <figcaption class="media-hint"><span class="en">1 Venue · 2 The platform · 3 1st place announcement · 4 Award on stage · 5 The team · 6 Certificate. Click to enlarge.</span><span class="ar">1 مقر الهاكاثون · 2 المنصة · 3 إعلان المركز الأول · 4 التتويج · 5 الفريق · 6 الشهادة. اضغط للتكبير.</span></figcaption>
+            </figure>
+            <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
+            <div class="chips"><span class="chip">RAG</span><span class="chip">LLMs</span><span class="chip">Whisper (STT)</span><span class="chip">OCR</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div>
+            <div class="links">
+              <a class="btn btn-ghost" href="https://github.com/Abdulmajeed-Fahad/Attached-Assets" target="_blank" rel="noopener"><span class="en">Source code on GitHub</span><span class="ar">الكود المصدري على GitHub</span></a>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -580,40 +604,52 @@
         <h3><span class="en">Self-Learning Mobile Robot for Indoor Navigation</span><span class="ar">روبوت متنقل ذاتي التعلم للملاحة الداخلية</span></h3>
         <p class="meta"><span class="en">Graduation project · University of Hail · Six-person team · 2026</span><span class="ar">مشروع التخرج · جامعة حائل · فريق من ستة أعضاء · 2026</span></p>
         <div class="tags"><span class="chip">Robotics</span><span class="chip">Computer Vision</span><span class="chip">SLAM</span><span class="chip">ROS</span></div>
-        <h4><span class="en">What it does</span><span class="ar">وش يسوي</span></h4>
-        <p><span class="en">An omnidirectional robot that maps an indoor space on its own, plans routes around obstacles, and recognizes objects, gestures and faces from its camera.</span><span class="ar">روبوت بعجلات متعددة الاتجاهات يرسم خريطة المكان الداخلي بنفسه، ويخطط مساره متفاديًا العوائق، ويتعرف على الأجسام والإيماءات والوجوه من الكاميرا.</span></p>
-        <ul>
-          <li><span class="en">Fused 2D LiDAR and a depth camera for mapping with SLAM Toolbox and RTAB-Map.</span><span class="ar">دمج بيانات LiDAR ثنائي الأبعاد مع كاميرا عمق لرسم الخرائط عبر SLAM Toolbox وRTAB-Map.</span></li>
-          <li><span class="en">Autonomous navigation with Nav2 (DWA and TEB planners) on a Raspberry Pi 5.</span><span class="ar">ملاحة ذاتية عبر Nav2 (مخططات DWA وTEB) على Raspberry Pi 5.</span></li>
-          <li><span class="en">YOLOv5 object detection and MediaPipe gesture, face and hand recognition.</span><span class="ar">كشف الأجسام بـ YOLOv5، والتعرف على الإيماءات والوجه واليد بـ MediaPipe.</span></li>
-        </ul>
-        <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
-        <div class="chips"><span class="chip">ROS</span><span class="chip">Nav2</span><span class="chip">SLAM</span><span class="chip">YOLOv5</span><span class="chip">MediaPipe</span><span class="chip">Raspberry Pi 5</span><span class="chip">LiDAR</span></div>
+        <div class="cs">
+          <div class="cs-main">
+            <h4><span class="en">What it does</span><span class="ar">وش يسوي</span></h4>
+            <p><span class="en">An omnidirectional robot that maps an indoor space on its own, plans routes around obstacles, and recognizes objects, gestures and faces from its camera.</span><span class="ar">روبوت بعجلات متعددة الاتجاهات يرسم خريطة المكان الداخلي بنفسه، ويخطط مساره متفاديًا العوائق، ويتعرف على الأجسام والإيماءات والوجوه من الكاميرا.</span></p>
+            <ul>
+              <li><span class="en">Fused 2D LiDAR and a depth camera for mapping with SLAM Toolbox and RTAB-Map.</span><span class="ar">دمج بيانات LiDAR ثنائي الأبعاد مع كاميرا عمق لرسم الخرائط عبر SLAM Toolbox وRTAB-Map.</span></li>
+              <li><span class="en">Autonomous navigation with Nav2 (DWA and TEB planners) on a Raspberry Pi 5.</span><span class="ar">ملاحة ذاتية عبر Nav2 (مخططات DWA وTEB) على Raspberry Pi 5.</span></li>
+              <li><span class="en">YOLOv5 object detection and MediaPipe gesture, face and hand recognition.</span><span class="ar">كشف الأجسام بـ YOLOv5، والتعرف على الإيماءات والوجه واليد بـ MediaPipe.</span></li>
+            </ul>
+          </div>
+          <div class="cs-side">
+            <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
+            <div class="chips"><span class="chip">ROS</span><span class="chip">Nav2</span><span class="chip">SLAM</span><span class="chip">YOLOv5</span><span class="chip">MediaPipe</span><span class="chip">Raspberry Pi 5</span><span class="chip">LiDAR</span></div>
+          </div>
+        </div>
       </article>
 
       <article class="project">
         <h3><span class="en">Drone-Based PPE Detection</span><span class="ar">كشف معدات السلامة بالدرون</span></h3>
         <p class="meta"><span class="en">Computer vision · YOLOv8 · Real drone deployment</span><span class="ar">رؤية حاسوبية · YOLOv8 · تشغيل فعلي على درون</span></p>
         <div class="tags"><span class="chip">Computer Vision</span><span class="chip">Deep Learning</span><span class="chip">Drones</span><span class="chip">Safety</span></div>
-        <figure class="project-media">
-          <picture><source srcset="assets/projects/drone-journey.webp" type="image/webp"><img src="assets/projects/drone-journey.jpg" width="1972" height="916" decoding="async" alt="Live detection of safety vests on the drone feed, Tello flight test, and model validation results" loading="lazy"></picture>
-          <figcaption class="media-hint"><span class="en">1 Live detection on the drone feed · 2 Tello flight test · 3 Model results on validation images. Click to enlarge.</span><span class="ar">1 الكشف المباشر على بث الدرون · 2 تجربة طيران Tello · 3 نتائج المودل على صور التحقق. اضغط للتكبير.</span></figcaption>
-        </figure>
-        <h4><span class="en">The problem</span><span class="ar">المشكلة</span></h4>
-        <p><span class="en">Checking that every worker on a large site wears a helmet and safety vest is slow and easy to miss from the ground.</span><span class="ar">التأكد إن كل عامل في موقع كبير لابس الخوذة والسترة الواقية عملية بطيئة وسهل يفوت فيها شي من الأرض.</span></p>
-        <h4><span class="en">My role</span><span class="ar">دوري</span></h4>
-        <ul>
-          <li><span class="en">Trained a YOLOv8 model on drone imagery annotated for helmets, safety vests and missing PPE.</span><span class="ar">درّبت نموذج YOLOv8 على صور درون موسومة للخوذات والسترات الواقية وغيابها.</span></li>
-          <li><span class="en">Ran real-time inference on a Tello Talent drone's video feed with alerts for non-compliant workers.</span><span class="ar">شغّلت الكشف لحظيًا على بث فيديو درون Tello Talent مع تنبيهات للعمال غير الملتزمين.</span></li>
-        </ul>
-        <div class="metrics">
-          <div class="metric"><b>0.87</b><span class="en">precision</span><span class="ar">الدقة (Precision)</span></div>
-          <div class="metric"><b>0.73</b><span>mAP@0.5</span></div>
-        </div>
-        <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
-        <div class="chips"><span class="chip">Python</span><span class="chip">YOLOv8 (Ultralytics)</span><span class="chip">OpenCV</span><span class="chip">djitellopy</span></div>
-        <div class="links">
-          <a class="btn btn-ghost" href="https://github.com/Abdulmajeed-Fahad/Drone-Based-PPE-Detection" target="_blank" rel="noopener"><span class="en">Source code on GitHub</span><span class="ar">الكود المصدري على GitHub</span></a>
+        <div class="cs">
+          <div class="cs-main">
+            <h4><span class="en">The problem</span><span class="ar">المشكلة</span></h4>
+            <p><span class="en">Checking that every worker on a large site wears a helmet and safety vest is slow and easy to miss from the ground.</span><span class="ar">التأكد إن كل عامل في موقع كبير لابس الخوذة والسترة الواقية عملية بطيئة وسهل يفوت فيها شي من الأرض.</span></p>
+            <h4><span class="en">My role</span><span class="ar">دوري</span></h4>
+            <ul>
+              <li><span class="en">Trained a YOLOv8 model on drone imagery annotated for helmets, safety vests and missing PPE.</span><span class="ar">درّبت نموذج YOLOv8 على صور درون موسومة للخوذات والسترات الواقية وغيابها.</span></li>
+              <li><span class="en">Ran real-time inference on a Tello Talent drone's video feed with alerts for non-compliant workers.</span><span class="ar">شغّلت الكشف لحظيًا على بث فيديو درون Tello Talent مع تنبيهات للعمال غير الملتزمين.</span></li>
+            </ul>
+          </div>
+          <div class="cs-side">
+            <figure class="project-media">
+              <picture><source srcset="assets/projects/drone-journey-1280.webp" type="image/webp"><img src="assets/projects/drone-journey-1280.jpg" width="1280" height="595" data-full="assets/projects/drone-journey.jpg" decoding="async" alt="Live detection of safety vests on the drone feed, Tello flight test, and model validation results" loading="lazy"></picture>
+              <figcaption class="media-hint"><span class="en">1 Live detection on the drone feed · 2 Tello flight test · 3 Model results on validation images. Click to enlarge.</span><span class="ar">1 الكشف المباشر على بث الدرون · 2 تجربة طيران Tello · 3 نتائج المودل على صور التحقق. اضغط للتكبير.</span></figcaption>
+            </figure>
+            <div class="metrics">
+              <div class="metric"><b>0.87</b><span class="en">precision</span><span class="ar">الدقة (Precision)</span></div>
+              <div class="metric"><b>0.73</b><span>mAP@0.5</span></div>
+            </div>
+            <h4><span class="en">Tech stack</span><span class="ar">التقنيات المستخدمة</span></h4>
+            <div class="chips"><span class="chip">Python</span><span class="chip">YOLOv8 (Ultralytics)</span><span class="chip">OpenCV</span><span class="chip">djitellopy</span></div>
+            <div class="links">
+              <a class="btn btn-ghost" href="https://github.com/Abdulmajeed-Fahad/Drone-Based-PPE-Detection" target="_blank" rel="noopener"><span class="en">Source code on GitHub</span><span class="ar">الكود المصدري على GitHub</span></a>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -846,7 +882,7 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
   document.querySelectorAll('.project-media img').forEach(function(img){
     img.classList.add('zoomable'); img.tabIndex = 0; img.setAttribute('role','button');
-    function go(){ openLb(img.getAttribute('data-full') || img.currentSrc || img.src, img.alt); }
+    function go(){ var f = img.getAttribute('data-full'); openLb(f ? (WEBP ? f.replace(/\.jpg$/, '.webp') : f) : (img.currentSrc || img.src), img.alt); }
     img.addEventListener('click', go);
     img.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
