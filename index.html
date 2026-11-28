@@ -690,7 +690,7 @@
       when:{en:'University of Hail · Sep 2025', ar:'جامعة حائل · سبتمبر 2025'},
       desc:{en:'I was selected to take part in the meeting, which showcased the work of the College of Computer Science and Engineering and launched an AR initiative.', ar:'اختِرت للمشاركة في اللقاء الذي استُعرضت فيه جهود كلية علوم وهندسة الحاسب وأُطلقت فيه مبادرة بتقنيات الواقع المعزز.'} },
     { type:'judge', img:'assets/talks/judge-01.jpg', full:'assets/talks/judge-01-full.jpg?v=2',
-      title:{en:'Judge, Digital Entrepreneurship Challenges | Hail Region', ar:'محكّم في تحديات ريادة الأعمال الرقمية | منطقة حائل'},
+      title:{en:'Competition judge: Digital Entrepreneurship Challenges | Hail Region', ar:'عضو لجنة التحكيم: تحديات ريادة الأعمال الرقمية | منطقة حائل'},
       when:{en:'Hail Chamber of Commerce · Dec 2024', ar:'غرفة حائل · ديسمبر 2024'},
       desc:{en:'I sat on the judging panel evaluating startups in the challenges run by the Center of Digital Entrepreneurship (CODE) with Hail Chamber and NTDP. with prizes of more than SAR 1,000,000 for winning ideas.', ar:'كنت أحد أعضاء لجنة التحكيم لتقييم المشاريع الناشئة في التحديات التي نظّمها مركز ريادة الأعمال الرقمية (كود) مع غرفة حائل والبرنامج الوطني لتنمية تقنية المعلومات، بجوائز تتجاوز مليون ريال للأفكار الفائزة.'} },
     { type:'course', img:'assets/talks/course-02.jpg', full:'assets/talks/course-02-full.jpg',
@@ -781,7 +781,7 @@
       if (clone) c.setAttribute('aria-hidden','true'); else { c.tabIndex = 0; c.setAttribute('role','button'); }
       var ph = document.createElement('div'); ph.className = 'talk-photo';
       var b = document.createElement('span'); b.className = 'talk-badge ' + (t.type === 'visit' ? 'visit' : t.type === 'judge' ? 'judge' : 'course');
-      both(b, t.type === 'visit' ? {en:'Visit', ar:'زيارة'} : t.type === 'judge' ? {en:'Judging', ar:'تحكيم'} : {en:'Course', ar:'دورة'});
+      both(b, t.type === 'visit' ? {en:'Visit', ar:'زيارة'} : t.type === 'judge' ? {en:'Judge', ar:'محكّم'} : {en:'Course', ar:'دورة'});
       ph.appendChild(b);
       var im = null; if (t.img) { im = document.createElement('img'); im.src = t.img; im.loading = 'lazy'; im.alt = clone ? '' : ((t.title && t.title.en) || ''); im.onerror = function(){ if (!im.dataset.fb) { im.dataset.fb = 1; im.src = 'assets/talks/placeholder-' + (t.type === 'visit' ? 'visit' : 'course') + '.svg'; } else { im.remove(); im = null; } }; ph.appendChild(im); }
       var info = document.createElement('div'); info.className = 'talk-info';
