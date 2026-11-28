@@ -22,7 +22,7 @@
     :root{
       /* Light (default): white, charcoal, gold */
       --bg:#FFFFFF; --surface:#FAF9F6; --ink:#171717; --muted:#66625A;
-      --line:#E9E6DF; --accent:#8A6814; --accent-strong:#6B500C; --on-accent:#FFFFFF;
+      --line:#E9E6DF; --accent:#8A6814; --accent-strong:#6B500C; --accent-ink:#7E5E10; --on-accent:#FFFFFF;
       --btn:#171717; --btn-strong:#000000;
       --accent-soft:rgba(184,145,43,.10); --gold:#B8912B; --gold-soft:rgba(201,162,39,.14);
       --nav-bg:rgba(255,255,255,.9); --shadow:rgba(23,23,23,.12);
@@ -34,7 +34,7 @@
     }
     html[data-theme=dark]{
       --bg:#0E0E0E; --surface:#171717; --ink:#F2EEE6; --muted:#A39E93;
-      --line:#2A2925; --accent:#D4AF37; --accent-strong:#E6C76A; --on-accent:#121212;
+      --line:#2A2925; --accent:#D4AF37; --accent-strong:#E6C76A; --accent-ink:#D4AF37; --on-accent:#121212;
       --btn:#D4AF37; --btn-strong:#E6C76A;
       --accent-soft:rgba(212,175,55,.12); --gold:#D4AF37; --gold-soft:rgba(212,175,55,.14);
       --nav-bg:rgba(14,14,14,.88); --shadow:rgba(0,0,0,.55);
@@ -47,10 +47,11 @@
     .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
     a{color:var(--accent);text-decoration:none}
     a:hover{color:var(--accent-strong);text-decoration:underline}
+    p a:not(.btn),li a:not(.btn),dd a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
     :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
     h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.3;letter-spacing:-.01em}
     section{padding:84px 0;border-top:1px solid var(--line)}
-    .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+    .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
     h2::after{content:"";display:block;width:48px;height:3px;border-radius:3px;background:var(--gold);margin-top:14px}
     h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:26px}
     .subhead{font-size:1.25rem;margin:52px 0 26px}
@@ -127,8 +128,8 @@
     .card h3{font-size:1rem;margin-bottom:14px}
     .chips{display:flex;flex-wrap:wrap;gap:8px}
     .chip{font-size:.84rem;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
-    .tags .chip{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
-    .tags .chip.award{background:var(--gold-soft);color:var(--gold);font-weight:600}
+    .tags .chip{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+    .tags .chip.award{background:var(--gold-soft);color:var(--accent-ink);font-weight:600}
     .card,.project,.mini{transition:border-color .2s,transform .2s}
     .card:hover,.project:hover,.mini:hover{border-color:var(--gold)}
     .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
@@ -156,7 +157,7 @@
     .project .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
     .more-projects{margin-top:24px;font-size:.95rem;color:var(--muted)}
     .note{margin:18px 0 6px;padding:14px 18px;border-radius:12px;background:var(--gold-soft);border-inline-start:3px solid var(--gold);font-size:.93rem}
-    .note b{color:var(--gold)}
+    .note b{color:var(--accent-ink)}
 
 
     /* تكبير الصور عند الضغط */
@@ -182,7 +183,7 @@
     .talk-photo{position:relative;aspect-ratio:4/3;background:var(--accent-soft);overflow:hidden}
     .talk-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .5s ease}
     .talk-badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--btn);color:var(--on-accent)}
-    html:not([data-theme=dark]) .talk-badge{color:#fff}
+    html:not([data-theme=dark]) .talk-badge:not(.visit){color:#fff}
     .talk-badge.visit{background:var(--gold);color:#121212}
 .talk-badge.judge{background:rgba(18,18,18,.78);color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
     .talk-info{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:14px;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.86));color:#fff;font-size:.86rem;line-height:1.55;opacity:0;transition:opacity .3s ease}
