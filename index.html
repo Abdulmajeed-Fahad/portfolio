@@ -196,6 +196,19 @@
       .board.traced:not(.lit) .trace .pad,.board.traced:not(.lit) .trace .stub,.board.traced:not(.lit) .trace .hole{opacity:0}
       .board.traced .trace .pad,.board.traced .trace .stub,.board.traced .trace .hole{transition:opacity .35s ease var(--d,0s)}
     }
+    @media (forced-colors: active){
+      .trace .route,.trace .stub,.board.minor .trace .route,.board.minor .trace .stub{stroke:CanvasText}
+      .trace .pad,.board.minor .trace .pad{fill:LinkText}
+      .trace .hole{fill:Canvas}
+      .trace .pin,.board.minor .trace .pin{stroke:CanvasText}
+      .board.traced .trace .route{stroke-dasharray:none;stroke-dashoffset:0;transition:none}
+      .job li::before,.project li::before{forced-color-adjust:none;background:CanvasText}
+      .trace .pad,.trace .stub,.trace .hole{opacity:1!important;transition:none!important}
+      .trace .route{stroke-dashoffset:0!important}
+      .status::before{background:Canvas;border-color:LinkText}
+      .stage::before{border-color:CanvasText}
+      .layer{border-color:CanvasText}
+    }
     .job{position:relative;padding-bottom:44px}
     .job:last-of-type{padding-bottom:8px}
     .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
