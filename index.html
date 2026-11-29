@@ -307,15 +307,20 @@
       .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
       .talk-photo img{transition:none}
     }
-    .cert{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding:20px 0;border-bottom:1px solid var(--line)}
+    .awards{padding:4px 0 20px;border-bottom:1px solid var(--line);max-width:68ch}
+    .awards b{color:var(--accent-ink)}
+    .cert{display:grid;grid-template-columns:4.5rem minmax(0,1fr) auto;align-items:baseline;gap:6px 22px;padding:18px 0;border-bottom:1px solid var(--line)}
     .cert:last-of-type{border-bottom:none}
-    .cert-thumb img{width:112px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
-    .cert-thumb.noimg{width:52px;height:52px;border-radius:12px;background:var(--accent-soft);pointer-events:none;position:relative}
-    .cert-thumb.noimg::after{content:"";position:absolute;inset:13px;background:var(--accent);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8' r='6'/><path d='M15.5 13.5 17 22l-5-3-5 3 1.5-8.5'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8' r='6'/><path d='M15.5 13.5 17 22l-5-3-5 3 1.5-8.5'/></svg>") center/contain no-repeat}
-    .cert-body{flex:1 1 240px}
+    .cert-year{font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+    .cert-body{min-width:0}
     .cert h3{font-size:1.05rem}
     .cert .org{font-size:.9rem;color:var(--muted)}
-    .cert .chips{justify-content:flex-end;flex:0 1 auto}
+    .cert .org a{margin-inline-start:10px}
+    .cert .chips{justify-content:flex-end}
+    @media (max-width:640px){
+      .cert{grid-template-columns:3.5rem minmax(0,1fr)}
+      .cert .chips{grid-column:2;justify-content:flex-start}
+    }
     .cert-note{margin-top:18px;font-size:.92rem;color:var(--muted)}
 
     .contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
@@ -369,7 +374,6 @@
       .brand{font-size:.9rem}
       .lang-btn{padding:5px 10px}
       .theme-btn{width:34px;height:34px}
-      .cert .chips{justify-content:flex-start;width:100%}
     }
   </style>
 </head>
@@ -435,7 +439,7 @@
         <div>
           <p><span class="en">I'm a Computer Engineering graduate from the University of Hail (2026), based in Riyadh. I started on the hardware side of technology: embedded systems, IoT and electronics, building with Arduino, ESP32 and STM32, and working hands-on with sensors, communication protocols and real production lines.</span><span class="ar">أنا خريج هندسة حاسب آلي من جامعة حائل (2026)، وأقيم في الرياض. بدأت من الجانب العتادي للتقنية: الأنظمة المدمجة وإنترنت الأشياء والإلكترونيات، أبني بـ Arduino وESP32 وSTM32، وأعمل عمليًا مع الحساسات وبروتوكولات الاتصال وخطوط إنتاج حقيقية.</span></p>
           <p><span class="en">Supervising SMT &amp; THT production lines at IUTech changed my direction: the lines generated a constant stream of quality and process data, and collecting, cleaning and analyzing that data is where I created the most value, identifying bottlenecks in real time and reducing downtime. Since then, my focus has been data engineering and AI: building reliable pipelines and turning raw data into insight.</span><span class="ar">الإشراف على خطوط إنتاج SMT وTHT في شركة أيوتك غيّر وجهتي: كانت الخطوط تولّد تدفقًا مستمرًا من بيانات الجودة والعمليات، وكان جمع تلك البيانات وتنظيفها وتحليلها هو المكان الذي صنعت فيه أكبر قيمة، باكتشاف الاختناقات لحظيًا وتقليل التوقفات. منذ ذلك الحين أصبح تركيزي على هندسة البيانات والذكاء الاصطناعي: بناء خطوط بيانات موثوقة وتحويل البيانات الخام إلى رؤى.</span></p>
-          <p><span class="en">Along the way I completed the Data Science &amp; AI Program at the Saudi Digital Academy, hands-on bootcamps at Tuwaiq Academy (Mechatronics, Microcontrollers &amp; ESP32), Cisco's IoT program and the SAFCSP drones program, and my team won 1st place at the Sustainability in Education Hackathon at King Khalid University with Makeen AI. Beyond the technical side, I led the Programming &amp; Games Club at university, a team of 30 members delivering 12 initiatives to 500+ students, and volunteered as a project supervisor at Fab Lab Hail. I value teamwork, clear communication and solving problems with people, not just code.</span><span class="ar">خلال هذه الرحلة أكملت برنامج علم البيانات والذكاء الاصطناعي من الأكاديمية السعودية الرقمية، ومعسكرات عملية في أكاديمية طويق (الميكاترونكس، وأساسيات المتحكمات وESP32)، وبرنامج إنترنت الأشياء من Cisco، وبرنامج أساسيات الدرونز من SAFCSP، وفاز فريقي بالمركز الأول في هاكاثون الاستدامة في التعليم بجامعة الملك خالد بمشروع مَكين AI. وخارج الجانب التقني، قدت نادي البرمجة والألعاب في الجامعة بفريق من 30 عضوًا قدّمنا 12 مبادرة استفاد منها أكثر من 500 طالب، وتطوعت مشرف مشاريع في فاب لاب حائل. أؤمن بالعمل الجماعي والتواصل الواضح وحل المشكلات مع الناس، لا بالكود وحده.</span></p>
+          <p><span class="en">Along the way I added formal training in data science, embedded systems and drones, and my team won first place at the Sustainability in Education Hackathon at King Khalid University with Makeen AI. I value teamwork, clear communication and solving problems with people, not just code.</span><span class="ar">وخلال هذه الرحلة أضفت تدريبًا متخصصًا في علم البيانات والأنظمة المدمجة والدرونز، وفاز فريقي بالمركز الأول في هاكاثون الاستدامة في التعليم بجامعة الملك خالد بمشروع مَكين AI. أؤمن بالعمل الجماعي والتواصل الواضح وحل المشكلات مع الناس، لا بالكود وحده.</span></p>
         </div>
         <div class="facts">
           <h3><span class="en">Quick facts</span><span class="ar">معلومات سريعة</span></h3>
@@ -710,7 +714,7 @@
   <section id="talks" hidden>
     <div class="wrap">
       <h2><span class="en">Talks &amp; Visits</span><span class="ar">دورات وزيارات</span></h2>
-      <p class="lead"><span class="en">Courses I delivered, competitions I judged, and official visits I presented at or took part in. Hover or tap a card for the details, and click it to see the photos.</span><span class="ar">دورات قدّمتها، ومسابقات شاركت في تحكيمها، وزيارات رسمية قدّمت فيها أو شاركت بها. مرّر أو المس البطاقة لعرض التفاصيل، واضغط عليها لعرض الصور.</span></p>
+      <p class="lead"><span class="en">Introductory courses I delivered on the Internet of Things, a startup competition I judged at Hail Chamber, and official visits, including two where I presented our team's projects to the Minister of Communications and IT.</span><span class="ar">دورات تعريفية قدّمتها عن إنترنت الأشياء، ومسابقة ريادية شاركت في تحكيمها بغرفة حائل، وزيارات رسمية، منها زيارتان عرضت فيهما مشاريع فريقنا أمام معالي وزير الاتصالات وتقنية المعلومات.</span></p>
     </div>
     <div class="marquee" id="talksMarquee"><div class="marquee-track" id="talksTrack"></div></div>
   </section>
@@ -719,47 +723,43 @@
     <div class="wrap">
       <h2><span class="en">What I've trained in</span><span class="ar">ما تدربت عليه</span></h2>
 
-      <!-- صور الشهادات: احفظ الصورة في assets/certs/<data-cert>.jpg ثم أضف اسمها إلى CERT_IMAGES في السكربت أسفل الصفحة -->
-      <div class="cert">
-        <div class="cert-thumb noimg" aria-hidden="true" data-cert="makeen-hackathon" data-alt="Sustainability in Education Hackathon first place certificate"></div>
-        <div class="cert-body"><h3><span class="en">🏆 1st Place · Sustainability in Education Hackathon</span><span class="ar">🏆 المركز الأول · هاكاثون الاستدامة في التعليم</span></h3><p class="org"><span class="en">King Khalid University · Makeen AI</span><span class="ar">جامعة الملك خالد · مَكين AI</span></p></div>
-        <div class="chips"><span class="chip"><bdi>NLP</bdi></span><span class="chip"><bdi>RAG</bdi></span><span class="chip"><bdi>EdTech</bdi></span></div>
-      </div>
+      <p class="awards" data-cert="makeen-hackathon"><span class="en"><b>Award:</b> 1st place at the Sustainability in Education Hackathon, King Khalid University, with Makeen AI.</span><span class="ar"><b>جائزة:</b> المركز الأول في هاكاثون الاستدامة في التعليم بجامعة الملك خالد، بمشروع مَكين AI.</span></p>
 
-      <div class="cert">
-        <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-engineering-design" data-alt="Tuwaiq Academy Engineering Solutions Design and Manufacturing certificate"></div>
-        <div class="cert-body"><h3><span class="en">Engineering Solutions Design &amp; Manufacturing</span><span class="ar">تصميم وتصنيع الحلول الهندسية</span></h3><p class="org"><span class="en">Tuwaiq Academy · Oct 2026</span><span class="ar">أكاديمية طويق · أكتوبر 2026</span></p></div>
+      <!-- صور الشهادات: احفظ الصورة في assets/certs/<data-cert>.jpg ثم أضف اسمها إلى CERT_IMAGES في assets/site.js -->
+      <div class="cert" data-cert="tuwaiq-engineering-design">
+        <span class="cert-year">2026</span>
+        <div class="cert-body"><h3><span class="en">Engineering Solutions Design &amp; Manufacturing</span><span class="ar">تصميم وتصنيع الحلول الهندسية</span></h3><p class="org"><span class="en">Tuwaiq Academy · October</span><span class="ar">أكاديمية طويق · أكتوبر</span></p></div>
         <div class="chips"><span class="chip"><bdi>Product Design</bdi></span><span class="chip"><bdi>Manufacturing</bdi></span></div>
       </div>
 
-      <div class="cert">
-        <div class="cert-thumb noimg" aria-hidden="true" data-cert="data-science-ai" data-alt="Data Science and AI certificate"></div>
-        <div class="cert-body"><h3><span class="en">Data Science &amp; AI Program</span><span class="ar">برنامج علم البيانات والذكاء الاصطناعي</span></h3><p class="org"><span class="en">Saudi Digital Academy (MCIT) · Nov 2024</span><span class="ar">الأكاديمية السعودية الرقمية (وزارة الاتصالات) · نوفمبر 2024</span></p></div>
-        <div class="chips"><span class="chip"><bdi>Python</bdi></span><span class="chip"><bdi>AI</bdi></span><span class="chip"><bdi>Machine Learning</bdi></span><span class="chip"><bdi>EDA</bdi></span></div>
-      </div>
-
-      <div class="cert">
-        <div class="cert-thumb noimg" aria-hidden="true" data-cert="cisco-iot" data-alt="Cisco Introduction to IoT certificate"></div>
-        <div class="cert-body"><h3><span class="en">Introduction to Internet of Things</span><span class="ar">مقدمة في إنترنت الأشياء</span></h3><p class="org"><span class="en">Cisco Networking Academy · Jun 2025</span><span class="ar">أكاديمية Cisco للشبكات · يونيو 2025</span></p></div>
-        <div class="chips"><span class="chip"><bdi>IoT</bdi></span><span class="chip"><bdi>AI</bdi></span><span class="chip"><bdi>Digital Transformation</bdi></span></div>
-      </div>
-
-      <div class="cert">
-        <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-mechatronics" data-alt="Tuwaiq Academy Mechatronics Bootcamp certificate"></div>
-        <div class="cert-body"><h3><span class="en">Fundamentals of Mechatronics Bootcamp</span><span class="ar">معسكر أساسيات الميكاترونكس</span></h3><p class="org"><span class="en">Tuwaiq Academy · Jul 2025</span><span class="ar">أكاديمية طويق · يوليو 2025</span></p></div>
+      <div class="cert" data-cert="tuwaiq-mechatronics">
+        <span class="cert-year">2025</span>
+        <div class="cert-body"><h3><span class="en">Fundamentals of Mechatronics Bootcamp</span><span class="ar">معسكر أساسيات الميكاترونكس</span></h3><p class="org"><span class="en">Tuwaiq Academy · July</span><span class="ar">أكاديمية طويق · يوليو</span></p></div>
         <div class="chips"><span class="chip"><bdi>Microcontrollers</bdi></span><span class="chip"><bdi>Electronics</bdi></span><span class="chip"><bdi>3D Modeling</bdi></span><span class="chip"><bdi>Soldering</bdi></span></div>
       </div>
 
-      <div class="cert">
-        <div class="cert-thumb noimg" aria-hidden="true" data-cert="tuwaiq-esp32" data-alt="Tuwaiq Academy ESP32 certificate"></div>
-        <div class="cert-body"><h3><span class="en">Fundamentals of Microcontroller &amp; ESP32</span><span class="ar">أساسيات المتحكمات الدقيقة وESP32</span></h3><p class="org"><span class="en">Tuwaiq Academy · Jul 2025</span><span class="ar">أكاديمية طويق · يوليو 2025</span></p></div>
+      <div class="cert" data-cert="tuwaiq-esp32">
+        <span class="cert-year">2025</span>
+        <div class="cert-body"><h3><span class="en">Fundamentals of Microcontroller &amp; ESP32</span><span class="ar">أساسيات المتحكمات الدقيقة وESP32</span></h3><p class="org"><span class="en">Tuwaiq Academy · July</span><span class="ar">أكاديمية طويق · يوليو</span></p></div>
         <div class="chips"><span class="chip"><bdi>Embedded Programming</bdi></span><span class="chip"><bdi>IoT</bdi></span></div>
       </div>
 
-      <div class="cert">
-        <div class="cert-thumb noimg" aria-hidden="true" data-cert="safcsp-drones" data-alt="SAFCSP Fundamentals of Drones certificate"></div>
-        <div class="cert-body"><h3><span class="en">Fundamentals of Drones Program</span><span class="ar">برنامج أساسيات الدرونز</span></h3><p class="org"><span class="en">SAFCSP · May 2025</span><span class="ar">الاتحاد السعودي للأمن السيبراني والبرمجة والدرونز · مايو 2025</span></p></div>
+      <div class="cert" data-cert="cisco-iot">
+        <span class="cert-year">2025</span>
+        <div class="cert-body"><h3><span class="en">Introduction to Internet of Things</span><span class="ar">مقدمة في إنترنت الأشياء</span></h3><p class="org"><span class="en">Cisco Networking Academy · June</span><span class="ar">أكاديمية Cisco للشبكات · يونيو</span></p></div>
+        <div class="chips"><span class="chip"><bdi>IoT</bdi></span><span class="chip"><bdi>AI</bdi></span><span class="chip"><bdi>Digital Transformation</bdi></span></div>
+      </div>
+
+      <div class="cert" data-cert="safcsp-drones">
+        <span class="cert-year">2025</span>
+        <div class="cert-body"><h3><span class="en">Fundamentals of Drones Program</span><span class="ar">برنامج أساسيات الدرونز</span></h3><p class="org"><span class="en">SAFCSP · May</span><span class="ar">الاتحاد السعودي للأمن السيبراني والبرمجة والدرونز · مايو</span></p></div>
         <div class="chips"><span class="chip"><bdi>UAS / UAV</bdi></span><span class="chip"><bdi>Sensors</bdi></span><span class="chip"><bdi>Communication</bdi></span></div>
+      </div>
+
+      <div class="cert" data-cert="data-science-ai">
+        <span class="cert-year">2024</span>
+        <div class="cert-body"><h3><span class="en">Data Science &amp; AI Program</span><span class="ar">برنامج علم البيانات والذكاء الاصطناعي</span></h3><p class="org"><span class="en">Saudi Digital Academy (MCIT) · November</span><span class="ar">الأكاديمية السعودية الرقمية (وزارة الاتصالات) · نوفمبر</span></p></div>
+        <div class="chips"><span class="chip"><bdi>Python</bdi></span><span class="chip"><bdi>AI</bdi></span><span class="chip"><bdi>Machine Learning</bdi></span><span class="chip"><bdi>EDA</bdi></span></div>
       </div>
 
       <p class="cert-note"><span class="en">Full credentials are available on </span><span class="ar">جميع الاعتمادات متاحة على </span><a href="https://www.linkedin.com/in/abdulmajeed-al-shammari-2625a3287" target="_blank" rel="noopener">LinkedIn</a>.</p>
@@ -775,10 +775,8 @@
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdulmajeed-al-shammari-2625a3287" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/Abdulmajeed-Fahad" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-ghost" href="https://wa.me/966532665388" target="_blank" rel="noopener"><span class="en">WhatsApp</span><span class="ar">واتساب</span></a>
-        <a class="btn btn-ghost" href="https://x.com/rpplu2" target="_blank" rel="noopener">X</a>
-        <a class="btn btn-ghost" href="https://linktr.ee/abdulmajeed.alshammari" target="_blank" rel="noopener">Linktree</a>
       </div>
-      <p class="contact-meta"><a href="mailto:majeed142425@gmail.com">majeed142425@gmail.com</a> · <a href="tel:+966532665388" dir="ltr">+966&nbsp;53&nbsp;266&nbsp;5388</a> · <span class="en">Riyadh, Saudi Arabia</span><span class="ar">الرياض، السعودية</span></p>
+      <p class="contact-meta"><a href="mailto:majeed142425@gmail.com">majeed142425@gmail.com</a> · <span class="en">Riyadh, Saudi Arabia</span><span class="ar">الرياض، السعودية</span></p>
     </div>
   </section>
 
@@ -906,13 +904,14 @@
   // صور الشهادات: أضف اسم الشهادة (قيمة data-cert) هنا بعد رفع صورتها إلى assets/certs/<الاسم>.jpg
   // مثال: var CERT_IMAGES = ['makeen-hackathon', 'cisco-iot'];
   var CERT_IMAGES = [];
-  document.querySelectorAll('.cert-thumb[data-cert]').forEach(function(el){
+  document.querySelectorAll('[data-cert]').forEach(function(el){
     var name = el.getAttribute('data-cert');
     if (CERT_IMAGES.indexOf(name) < 0) return;
-    var a = document.createElement('a'); a.className = 'cert-thumb'; a.href = 'assets/certs/' + name + '.jpg'; a.target = '_blank'; a.rel = 'noopener';
-    var img = document.createElement('img'); img.src = a.href; img.alt = el.getAttribute('data-alt') || ''; img.loading = 'lazy'; img.width = 112; img.height = 78;
-    a.appendChild(img); el.replaceWith(a);
+    var a = document.createElement('a'); a.href = 'assets/certs/' + name + '.jpg'; a.target = '_blank'; a.rel = 'noopener';
+    a.appendChild(span('en', 'View certificate')); a.appendChild(span('ar', 'اعرض الشهادة'));
+    (el.querySelector('.org') || el).appendChild(document.createTextNode(' ')); (el.querySelector('.org') || el).appendChild(a);
   });
+  function span(cls, t){ var e = document.createElement('span'); e.className = cls; e.textContent = t; return e; }
 
   // شريط الدورات والزيارات
   (function(){
