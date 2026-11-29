@@ -239,7 +239,8 @@
     .how b{color:var(--ink);font-weight:600}
 
     .chips{display:flex;flex-wrap:wrap;gap:8px}
-    .chip{font-size:.84rem;padding:4px 11px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+    .chip{font-size:.84rem;padding:4px 11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);max-width:100%;overflow-wrap:anywhere}
+    .chips{min-width:0}
     .tags .chip{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
     .tags .chip.award{background:var(--gold-soft);color:var(--accent-ink);font-weight:600}
     .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:4px}
@@ -866,7 +867,7 @@
   <div class="lb-stage" id="lbStage"></div>
 </div>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js" defer></script>
 
 </body>
 </html>
