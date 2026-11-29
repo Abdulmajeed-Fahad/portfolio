@@ -380,6 +380,73 @@
       .lang-btn{padding:5px 10px}
       .theme-btn{width:34px;height:34px}
     }
+    @media print{
+      @page{size:A4;margin:12mm 13mm 13mm}
+      :root,html[data-theme=dark]{--bg:#fff;--surface:#fff;--ink:#111;--muted:#444;--line:#ccc;--accent:#5E4509;--accent-ink:#5E4509;--gold:#9A7A22;--trace:#9A7A22;--trace-2:#999;--pad-hole:#fff;--btn:#111;--gold-soft:transparent;--accent-soft:transparent}
+      html{font-size:9pt}
+      body{background:#fff;color:#111;line-height:1.45}
+      .skip,.nav,#talks,.cta,.lightbox,.hero-photo,.media-hint,.project-media,.more-projects,.cert-note,.theme-btn,.lang-btn{display:none!important}
+      *,*::before,*::after{background:transparent!important;box-shadow:none!important;animation:none!important;transition:none!important}
+      .wrap{max-width:none;padding:0}
+      section{padding:14pt 0 0;border-top:none}
+      .hero{padding:0 0 4pt}
+      .hero-grid,.about-grid{display:block}
+      .hero h1{font-size:20pt;margin-bottom:4pt}
+      .hero .role{font-size:11pt;margin-bottom:6pt;max-width:none}
+      .hero p.intro{margin-bottom:6pt;max-width:none}
+      .facts{display:none}
+      .about-grid p+p{margin-top:5pt}
+      h2{font-size:13pt;margin-bottom:8pt;break-after:avoid}
+      h3,h4{break-after:avoid}
+      .lead{margin-bottom:8pt;max-width:none}
+      .about-grid p{max-width:none}
+      .job,.mini,.cert,.pipeline,.metrics,.awards,#contact{break-inside:avoid}
+      .job{padding-bottom:10pt}
+      .job ul,.project ul{max-width:none}
+      .job li,.project li{margin-bottom:2pt}
+      .subhead{margin:10pt 0 8pt;font-size:11pt}
+      /* the screen trace is positioned for the screen layout, so print uses a simple gold rail with pads */
+      .board .trace{display:none!important}
+      .board{padding-inline-start:10px}
+      .board .job,.board:not(.traced) .job{margin-inline-start:0;padding-inline-start:16px;border-inline-start:2px solid var(--trace)}
+      .board.minor .job{border-inline-start-color:#aaa}
+      .board .job::before{content:"";position:absolute;inset-inline-start:-8px;top:.2em;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:4px solid var(--trace);background:#fff!important}
+      .board.minor .job::before{border-color:#aaa}
+      .job li::before,.project li::before{height:0;border-top:1.5px solid #666;opacity:1}
+      .pipeline{border-top-width:1px;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+      .stage,.stage + .stage{padding:12pt 8pt 0 0!important;margin:0!important;border:none!important}
+      .stage::before{inset-inline-start:0!important;top:-9px!important;width:18px;height:18px;font-size:7pt}
+      .stage h3{margin:2pt 0 4pt;font-size:10pt}
+      .stage ul{columns:1!important}
+      .stage li{padding:0}
+      .stage{padding-top:14pt}
+      .stage ul{font-size:9pt;line-height:1.35}
+      .how{margin-top:8pt}
+      .project{padding:0 0 8pt}
+      .project + .project{margin-top:10pt}
+      .project h3{font-size:12pt}
+      .project h4{margin:6pt 0 2pt}
+      .project .tags,.cert .chips,.mini .chips{display:none}
+      .cs{display:block}
+      .cs-side{margin-top:6pt}
+      .cs-side > h4,.cs-side .links{margin-top:6pt}
+      .note{padding:4pt 0 4pt 8pt;margin:4pt 0}
+      .metrics{grid-template-columns:repeat(4,auto);max-width:none;gap:4pt 18pt}
+      .metric b{font-size:11pt}
+      .project .links,.mini a{display:none}
+      .mini-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6pt}
+      .mini p{margin-bottom:0}
+      .mini{padding:6pt 8pt;border:1px solid #ccc}
+      .chip{border:1px solid #bbb;padding:0 5pt;font-size:8pt}
+      .cert{padding:6pt 0}
+      .contact-links{display:block}
+      .contact-links .btn{display:block;border:none;padding:0;font-weight:400;color:#111;font-size:10pt}
+      .contact-links .btn::after{content:" (" attr(href) ")";color:#444;font-size:9pt;word-break:break-all}
+      .contact-links .btn[href^="mailto:"]::after{content:" (" attr(href) ")"}
+      .contact-meta{margin-top:6pt}
+      footer{display:none}
+      a{color:#111;text-decoration:none}
+    }
   </style>
 </head>
 <body>
